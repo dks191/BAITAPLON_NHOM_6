@@ -31,7 +31,7 @@ public:
     // ==================== LUU TRU ====================
 
     void DocDuLieu();
-    void LuuDuLieu() const;
+    void LuuDuLieu() const; // // phan này để đks làm
 
     // ========== 1. KHACH HANG VA DUNG CHUNG ==========
 
