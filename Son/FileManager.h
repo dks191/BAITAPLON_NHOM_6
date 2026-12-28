@@ -1,9 +1,10 @@
 #pragma once
 
 #include <string>
+#include <fstream>
 #include <vector>
 #include <memory>
-#include "Product.h"
+#include "..\Hoang\product.h"
 #include "Customer.h"
 #include "Order.h"
 #include "NhapHang.h"
