@@ -40,4 +40,5 @@ public:
     bool operator<(const Product& other) const;
     friend std::ostream& operator<<(std::ostream& out, const Product& p);
     friend std::istream& operator>>(std::istream& in, Product& p);
+    virtual std::string GetSize() const;
 };
