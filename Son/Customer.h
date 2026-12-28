@@ -30,7 +30,7 @@ public:
     std::vector<Product*> TimKiemSanPham(
         const OnlineStore& store,
         const std::string& loai,
-        const std::string& size,
+        const std::string& size, //phần size này không được gọi trong product vì size để riêng cho các lớp con,vậy nên gọi size thông qua product như này đc ko?//
         const std::string& mau,
         double giatu,
         double giaden
