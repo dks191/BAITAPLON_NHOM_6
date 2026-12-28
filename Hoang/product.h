@@ -27,6 +27,7 @@ public:
     virtual ~Product() = default;
     std::string GetMaSP() const;
     std::string GetTenSP() const;
+    std::string GetThuongHieu() const;
     double GetGia() const;
     std::string GetChatLieu() const;
     std::string GetMauSac() const;
