@@ -1,29 +1,39 @@
 #pragma once
+
+#include <string>
+#include <iosfwd>
 #include "Product.h"
 
-class Clothes : public Product
-{
+class Clothes : public Product {
 private:
-    string chatlieu;
-    string kieudang;
-    string gioitinh;
+    std::string size;
+    std::string kieudang;
+    std::string gioitinh;
 
 public:
     Clothes();
-    Clothes(const string& ma, const string& ten, const string& thuonghieu,
-            const string& mausac, const string& kichco, double gia, int soluong,
-            const string& chatlieu, const string& kieudang, const string& gioitinh);
+    Clothes(
+        const std::string& maSP,
+        const std::string& tenSP,
+        const std::string& ThuongHieu,
+        const std::string& mauSac,
+        const std::string& ChatLieu,
+        double gia,
+        int soLuong,
+        const std::string& size,
+        const std::string& kieudang,
+        const std::string& gioitinh
+    );
     ~Clothes();
-
-    string getchatlieu() const;
-    string getkieudang() const;
-    string getgioitinh() const;
-    void setchatlieu(const string& chatlieu);
-    void setkieudang(const string& kieudang);
-    void setgioitinh(const string& gioitinh);
-
-    string gettheloai() const override;
-    void xuatthongtin(ostream& o) const override;
-    void nhapthongtin(istream& i) override;
-    double getgiacuoi() const override;
+    bool CheckNgoaiLe(std::string i);
+    std::string GetChatLieu() const;
+    std::string GetKieuDang() const;
+    std::string GetGioiTinh() const;
+    void SetChatLieu(const std::string& ChatLieu);
+    void SetKieuDang(const std::string& kieudang);
+    void SetGioiTinh(const std::string& gioitinh);
+    std::string GetTheLoai() const override;
+    void XuatThongTin(std::ostream& o) const override;
+    void NhapThongTin(std::istream& i) override;
+    double GetGiaCuoi() const override;
 };

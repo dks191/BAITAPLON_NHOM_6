@@ -1,26 +1,32 @@
 #pragma once
+
+#include <string>
+#include <iosfwd>
 #include "Product.h"
 
-class Accessory : public Product
-{
+class Accessory : public Product {
 private:
-    string loaiphukien;
-    string chatlieu;
+    std::string loaiphukien;
 
 public:
     Accessory();
-    Accessory(const string& ma, const string& ten, const string& thuonghieu,
-              const string& mausac, const string& kichco, double gia, int soluong,
-              const string& loaiphukien, const string& chatlieu);
+    Accessory(
+        const std::string& maSP,
+        const std::string& tenSP,
+        const std::string& ThuongHieu,
+        const std::string& mauSac,
+        const std::string& ChatLieu,
+        double gia,
+        int soLuong,
+        const std::string& loaiphukien
+    );
     ~Accessory();
-
-    string getloaiphukien() const;
-    string getchatlieu() const;
-    void setloaiphukien(const string& loaiphukien);
-    void setchatlieu(const string& chatlieu);
-
-    string gettheloai() const override;
-    void xuatthongtin(ostream& o) const override;
-    void nhapthongtin(istream& i) override;
-    double getgiacuoi() const override;
+    std::string GetLoaiPhuKien() const;
+    std::string GetChatLieu() const;
+    void SetLoaiPhuKien(const std::string& loaiphukien);
+    void SetChatLieu(const std::string& chatlieu);
+    std::string GetTheLoai() const override;
+    void XuatThongTin(std::ostream& o) const override;
+    void NhapThongTin(std::istream& i) override;
+    double GetGiaCuoi() const override;
 };

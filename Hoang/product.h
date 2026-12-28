@@ -1,35 +1,43 @@
-#ifndef PRODUCT_H
-#define PRODUCT_H
+#pragma once
 
-#include <iostream>
 #include <string>
-using namespace std;
+#include <iosfwd>
 
-class Product
-{
-    protected:
-     string maSP;
-     string tenSP;
-     string ThuongHieu;
-     string mauSac;
-     string Size;
-     double gia;
-     int soLuong;
-    public:
+class Product {
+protected:
+    std::string maSP;
+    std::string tenSP;
+    std::string ThuongHieu;
+    std::string mauSac;
+    std::string ChatLieu;
+    double gia;
+    int soLuong;
 
+public:
     Product();
-    Product(string maSP, string tenSP, string ThuongHieu,string mauSac, string Size, double gia, int soLuong);
-
-     virtual string getTheloai() const = 0;
-     virtual void XuatThongTin() const = 0;
-
-     double getGia() const;
-     bool operator==(const Product& other) const;
-
-     friend istream& operator>>(istream& in, Product& p);
-     friend ostream& operator<<(ostream& out, const Product& p);
-
-     virtual ~Product() = default;
+    Product(
+        std::string maSP,
+        std::string tenSP,
+        std::string ThuongHieu,
+        std::string mauSac,
+        std::string ChatLieu,
+        double gia,
+        int soLuong
+    );
+    virtual ~Product() = default;
+    std::string GetMaSP() const;
+    std::string GetTenSP() const;
+    double GetGia() const;
+    std::string GetChatLieu() const;
+    std::string GetMauSac() const;
+    int GetSoLuong() const;
+    void SetSoLuong(int soLuong);
+    virtual double GetGiaCuoi() const;
+    virtual std::string GetTheLoai() const;
+    virtual void NhapThongTin(std::istream& in);
+    virtual void XuatThongTin(std::ostream& out) const;
+    bool operator==(const Product& other) const;
+    bool operator<(const Product& other) const;
+    friend std::ostream& operator<<(std::ostream& out, const Product& p);
+    friend std::istream& operator>>(std::istream& in, Product& p);
 };
-
-#endif
