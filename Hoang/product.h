@@ -35,6 +35,7 @@ public:
     std::string GetMauSac() const;
     int GetSoLuong() const;
     void SetSoLuong(int soLuong);
+    std::string GetThuongHieu() const;
     virtual double GetGiaCuoi() const;
     virtual std::string GetTheLoai() const;
     virtual void NhapThongTin(std::istream& in);
