@@ -4,15 +4,13 @@
 #include <vector>
 #include <utility>
 #include <iosfwd>
-
 #include "User.h"
-#include "runtime.h"
 
 class OnlineStore;
-class Product;
 class Date;
 class Order;
 
+// Lịch sử mua hàng chỉ dùng mã của khách đang đăng nhập.
 class Customer : public User {
 private:
     std::string sdt;
@@ -28,14 +26,7 @@ public:
     void SetSDT(const std::string& sdt);
     void SetDiaChi(const std::string& diachi);
     bool KiemTraSDT() const;
-    std::vector<Product*> TimKiemSanPham(
-        const OnlineStore& store,
-        const std::string& loai,
-        const std::string& size,
-        const std::string& mau,
-        double giatu,
-        double giaden
-    ) const;
+    bool XemLichSuMuaHang(const OnlineStore& store, std::ostream& out) const;
     Order* MuaNgay(OnlineStore& store, const std::vector<std::pair<std::string, int>>& dsMua, const Date& homnay);
     bool operator==(const Customer& c) const;
     friend std::ostream& operator<<(std::ostream& o, const Customer& c);
