@@ -3,43 +3,69 @@
 #include <string>
 #include <vector>
 #include <utility>
+#include <memory>
 #include <iosfwd>
-#include "Product.h"
-#include "Customer.h"
-#include "Order.h"
-#include "Date.h"
 
-// Quan ly vong doi Product*; cac con tro tra ve tu vector co the mat hieu luc khi vector thay doi.
+#include "../Hoang/Product.h"
+#include "../Hoang/Order.h"
+#include "../Son/Customer.h"
+#include "../Son/Date.h"
+#include "../Thong/NhapHang.h"
+
 class OnlineStore {
 private:
-    std::vector<Product*> dssanpham;
+    std::vector<std::unique_ptr<Product>> dssanpham;
     std::vector<Customer> dskhachhang;
     std::vector<Order> dsdonhang;
+    std::vector<NhapHang> dsnhaphang;
 
 public:
+    // ==================== KHOI TAO ====================
+
     OnlineStore();
-    ~OnlineStore();
+    ~OnlineStore() = default;
+
     OnlineStore(const OnlineStore&) = delete;
     OnlineStore& operator=(const OnlineStore&) = delete;
-    bool ThemSanPham();
-    bool SuaSanPham(const std::string& ma);
-    bool XoaSanPham(const std::string& ma);
-    Product* TimSanPhamTheoMa(const std::string& ma) const;
+
+    // ==================== LUU TRU ====================
+
+    void DocDuLieu();
+    void LuuDuLieu() const;
+
+    // ========== 1. KHACH HANG VA DUNG CHUNG ==========
+
+    Customer* TimKhachHang(const std::string& ma);
+
+    Product* TimSanPhamTheoMa(
+        const std::string& ma
+    ) const;
+
     std::vector<Product*> TimKiemSanPham(
         const std::string& loai,
         const std::string& mau,
         double giatu,
         double giaden
     ) const;
-    bool ThemKhachHang(const Customer& kh);
-    Customer* TimKhachHang(const std::string& ma);
-    bool XemLichSuMuaHang(const std::string& ma, std::ostream& out) const;
-    bool XemThongTinKhachHang(const std::string& ma, std::ostream& out) const;
-    Order* TaoDonHang(const std::string& maKH, const std::vector<std::pair<std::string, int>>& dsMua, const Date& homnay);
-    double DoanhThuTheoNgay(const Date& ngay) const;
-    std::vector<std::pair<std::string, int>> TopBanChay(int n) const;
-    std::vector<Product*> SapHetHang(int nguong) const;
-    void SapXepTheoGia(bool tangdan);
-    void DocDuLieu();
-    void LuuDuLieu() const;
+
+    Order* TaoDonHang(
+        const std::string& maKH,
+        const std::vector<std::pair<std::string, int>>& dsMua,
+        const Date& homnay
+    );
+
+    bool XemLichSuMuaHang(
+        const std::string& ma,
+        std::ostream& out
+    ) const;
+
+    // ==================== 2. NHAN VIEN ====================
+
+    bool ThemSanPham();
+
+    bool SuaSanPham(const std::string& ma);
+
+    bool XoaSanPham(const std::string& ma);
+
+    void XemDanhSachDonHang(std::ostream& out) const;
 };
