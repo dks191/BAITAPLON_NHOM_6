@@ -3,7 +3,7 @@
 #include <string>
 #include <iosfwd>
 
-// Luu ten va don gia tai thoi diem mua, khong so huu Product*.
+// Lưu tên và đơn giá tại thời điểm mua.
 class OrderItem {
 private:
     std::string maSP;
