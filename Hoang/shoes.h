@@ -1,26 +1,34 @@
 #pragma once
-#include "product.h"
 
-class Shoes : public Product
-{
+#include <string>
+#include <iosfwd>
+#include "Product.h"
+
+class Shoes : public Product {
 private:
     int sizegiay;
-    string loaigiay;
+    std::string loaigiay;
 
 public:
     Shoes();
-    Shoes(const string& maSP, const string& tenSP, const string& ThuongHieu,
-          const string& mauSac, const string& Size, double gia, int soLuong,
-          int sizegiay, const string& loaigiay);
+    Shoes(
+        const std::string& maSP,
+        const std::string& tenSP,
+        const std::string& ThuongHieu,
+        const std::string& mauSac,
+        const std::string& ChatLieu,
+        double gia,
+        int soLuong,
+        int sizegiay,
+        const std::string& loaigiay
+    );
     ~Shoes();
-
-    int getsizegiay() const;
-    string getloaigiay() const;
-    void setsizegiay(int sizegiay);
-    void setloaigiay(const string& loaigiay);
-
-    string getTheloai() const override;
-    void XuatThongTin(ostream& o) const override;
-    void NhapThongTin(istream& i) override;
-    double getGiaCuoi() const override;
+    int GetSizeGiay() const;
+    std::string GetLoaiGiay() const;
+    void SetSizeGiay(int sizegiay);
+    void SetLoaiGiay(const std::string& loaigiay);
+    std::string GetTheLoai() const override;
+    void XuatThongTin(std::ostream& o) const override;
+    void NhapThongTin(std::istream& i) override;
+    double GetGiaCuoi() const override;
 };

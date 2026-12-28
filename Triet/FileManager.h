@@ -1,26 +1,18 @@
 #pragma once
-#include <vector>
+
 #include <string>
+#include <vector>
 #include "Product.h"
 #include "Customer.h"
-#include "Voucher.h"
 #include "Order.h"
 
-class FileManager
-{
+// Luu don hang va chi tiet don hang vao hai tep rieng.
+class FileManager {
 public:
-    bool luusanpham(const vector<Product*>& ds, const string& tenfile) const;
-    vector<Product*> docsanpham(const string& tenfile) const;     // new dung lop con theo loai
-
-    bool luukhachhang(const vector<Customer>& ds, const string& tenfile) const;
-    vector<Customer> dockhachhang(const string& tenfile) const;
-
-    bool luuvoucher(const vector<Voucher>& ds, const string& tenfile) const;
-    vector<Voucher> docvoucher(const string& tenfile) const;
-
-    bool luudonhang(const vector<Order>& ds, const string& tenfile) const;   // chi luu ma, khong luu con tro
-    vector<Order> docdonhang(const string& tenfile,
-                             const vector<Product*>& dssp,
-                             vector<Customer>& dskh,
-                             vector<Voucher>& dsvc) const;        // tim lai con tro theo ma
+    bool LuuSanPham(const std::vector<Product*>& ds, const std::string& tenfile) const;
+    std::vector<Product*> DocSanPham(const std::string& tenfile) const;
+    bool LuuKhachHang(const std::vector<Customer>& ds, const std::string& tenfile) const;
+    std::vector<Customer> DocKhachHang(const std::string& tenfile) const;
+    bool LuuDonHang(const std::vector<Order>& ds, const std::string& tepDonHang, const std::string& tepChiTiet) const;
+    std::vector<Order> DocDonHang(const std::string& tepDonHang, const std::string& tepChiTiet) const;
 };
