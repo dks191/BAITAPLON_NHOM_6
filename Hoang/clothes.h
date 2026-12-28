@@ -36,4 +36,5 @@ public:
     void XuatThongTin(std::ostream& o) const override;
     void NhapThongTin(std::istream& i) override;
     double GetGiaCuoi() const override;
+    std::string GetSize() const override;
 };
