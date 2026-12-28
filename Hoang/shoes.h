@@ -16,7 +16,7 @@ public:
         const std::string& tenSP,
         const std::string& ThuongHieu,
         const std::string& mauSac,
-        const std::string& ChatLieu,
+        const std::string& chatlieu,
         double gia,
         int soLuong,
         int sizegiay,

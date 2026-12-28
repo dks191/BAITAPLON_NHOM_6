@@ -6,7 +6,6 @@
 
 class Clothes : public Product {
 private:
-    std::string size;
     std::string kieudang;
     std::string gioitinh;
 
@@ -17,19 +16,16 @@ public:
         const std::string& tenSP,
         const std::string& ThuongHieu,
         const std::string& mauSac,
-        const std::string& ChatLieu,
+        const std::string& chatlieu,
         double gia,
         int soLuong,
-        const std::string& size,
         const std::string& kieudang,
         const std::string& gioitinh
     );
     ~Clothes();
     bool CheckNgoaiLe(std::string i);
-    std::string GetChatLieu() const;
     std::string GetKieuDang() const;
     std::string GetGioiTinh() const;
-    void SetChatLieu(const std::string& ChatLieu);
     void SetKieuDang(const std::string& kieudang);
     void SetGioiTinh(const std::string& gioitinh);
     std::string GetTheLoai() const override;

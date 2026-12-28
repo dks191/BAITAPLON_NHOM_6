@@ -4,14 +4,15 @@
 #include <vector>
 #include <utility>
 #include <iosfwd>
+
 #include "User.h"
+#include "runtime.h"
 
 class OnlineStore;
 class Product;
 class Date;
 class Order;
 
-// Mua nhieu san pham trong mot lan, khong luu gio hang.
 class Customer : public User {
 private:
     std::string sdt;
