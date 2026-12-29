@@ -2,7 +2,7 @@
 
 #include <string>
 #include <iosfwd>
-#include "Product.h"
+#include "product.h"
 
 class Shoes : public Product {
 private:
