@@ -32,7 +32,7 @@ public:
     double GetGia() const;
     void SetGia(double gia);
     std::string GetChatLieu() const;
-    void SetChatLieu(const std::string& chatlieu);
+    void SetChatLieu(const std::string& ChatLieu);
     std::string GetMauSac() const;
     int GetSoLuong() const;
     void SetSoLuong(int soLuong);

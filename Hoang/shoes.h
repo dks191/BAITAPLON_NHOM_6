@@ -2,7 +2,7 @@
 
 #include <string>
 #include <iosfwd>
-#include "Product.h"
+#include "product.h"
 
 class Shoes : public Product {
 private:
@@ -16,7 +16,7 @@ public:
         const std::string& tenSP,
         const std::string& ThuongHieu,
         const std::string& mauSac,
-        const std::string& chatlieu,
+        const std::string& ChatLieu,
         double gia,
         int soLuong,
         int sizegiay,

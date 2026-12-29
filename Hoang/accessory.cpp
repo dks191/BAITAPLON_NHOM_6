@@ -11,14 +11,9 @@ Accessory::Accessory(const std::string& maSP,const std::string& tenSP, const std
 Accessory::~Accessory()  {}
 
 std::string Accessory::GetLoaiPhuKien() const {return loaiphukien; }
-std::string Accessory::GetChatLieu() const {return ChatLieu;}
 
 void Accessory::SetLoaiPhuKien(const std::string& loaiphukien){
     this->loaiphukien=loaiphukien;
-}
-
-void Accessory::SetChatLieu(const std::string& ChatLieu){
-    this->ChatLieu = ChatLieu;
 }
 
 std::string Accessory::GetTheLoai() const {return "Phu Kien";}
