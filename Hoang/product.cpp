@@ -27,6 +27,21 @@ void Product::SetSoLuong(int soLuong)
    }
 }
 
+void Product::SetGia(double gia)
+{
+    if (gia >= 0) {
+        this->gia = gia;
+    }
+    else {
+        std::cout << "Gia khong hop le!" << std::endl;
+    }
+}
+
+void Product::SetChatLieu(const std::string& ChatLieu)
+{
+    this->ChatLieu = ChatLieu;
+}
+
 double Product::GetGiaCuoi() const {return gia;}
 std::string Product::GetTheLoai() const {return "San pham";}
 
