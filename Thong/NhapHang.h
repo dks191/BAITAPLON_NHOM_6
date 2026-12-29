@@ -11,10 +11,10 @@ private:
     Date ngay;
     Product* sanpham;
     std::string maSP;
-    int soLuongNhap;
+    int soluongnhap;
 
 public:
-    NhapHang(const Date& ngay, const std::string& maSP, int soLuongNhap, Product* sanpham = nullptr);
+    NhapHang(const Date& ngay, const std::string& maSP, int soluongnhap, Product* sanpham = nullptr);
     Date GetNgay() const;
     Product* GetSanPham() const;
     std::string GetMaSP() const;
