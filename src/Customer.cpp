@@ -1,7 +1,7 @@
 #include "Customer.h"
-#include "../Triet/OnlineStore.h"
-#include "../Hoang/product.h"
-#include "../Hoang/Order.h"
+#include "OnlineStore.h"
+#include "product.h"
+#include "Order.h"
 #include "Date.h"
 #include <iomanip>
 #include "NhapLieu.h"

@@ -6,14 +6,14 @@
 #include <memory>
 #include <map>
 #include <sstream>
-#include "..\Hoang\product.h"
-#include "..\Hoang\clothes.h"
-#include "..\Hoang\accessory.h"
-#include "..\Hoang\shoes.h"
+#include "product.h"
+#include "clothes.h"
+#include "accessory.h"
+#include "shoes.h"
 #include "NgoaiLe.h"
 #include "Customer.h"
-#include "..\Hoang\Order.h"
-#include "../Thong/NhapHang.h"
+#include "Order.h"
+#include "NhapHang.h"
 
 // Đọc/ghi CSV; không ghi địa chỉ con trỏ vào file.
 class FileManager {

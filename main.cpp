@@ -67,7 +67,10 @@ bool NhapSoNguyen(const std::string& thongBao, int& kq)
 bool NhapChuoi(const std::string& thongBao, std::string& kq)
 {
     std::cout << thongBao;
-    return static_cast<bool>(std::getline(std::cin >> std::ws, kq));
+    std::cin >> std::ws;              // Bỏ \n và khoảng trắng thừa
+    if (std::getline(std::cin, kq))   // Đọc cả dòng vào kq
+        return true;                  // Nhập thành công
+    return false;                     // Lỗi hoặc hết dữ liệu (EOF)
 }
 
 // Kiem tra chuoi co dung dinh dang dd/mm/yyyy (chi gom so va dung 2 dau '/')

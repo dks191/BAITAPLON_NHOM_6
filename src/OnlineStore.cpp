@@ -1,14 +1,14 @@
 #include "OnlineStore.h"
-#include "../Son/NgoaiLe.h"
+#include "NgoaiLe.h"
 #include <iostream>
-#include "../Hoang/Clothes.h"
-#include "../Hoang/Shoes.h"
-#include "../Hoang/Accessory.h"
+#include "clothes.h"
+#include "shoes.h"
+#include "accessory.h"
 #include <memory>
 #include <limits>
 #include <utility>
-#include "../Son/FileManager.h"
-#include "../Son/NhapLieu.h"
+#include "FileManager.h"
+#include "NhapLieu.h"
 OnlineStore::OnlineStore() = default;
 
 void OnlineStore::SetNgayHienTai(const Date& ngay)
@@ -228,23 +228,23 @@ void OnlineStore::XemDanhSachDonHang(std::ostream& out) const{
 }
 void OnlineStore::DocDuLieu(){
     FileManager fm;
-    dssanpham = fm.DocSanPham("SanPham.csv");
-    dskhachhang = fm.DocKhachHang("KhachHang.csv");
-    dsdonhang = fm.DocDonHang("DonHang.csv", "ChiTietDonHang.csv");
-    dsnhaphang = fm.DocNhapHang("NhapHang.csv");
+    dssanpham = fm.DocSanPham("data/SanPham.csv");
+    dskhachhang = fm.DocKhachHang("data/KhachHang.csv");
+    dsdonhang = fm.DocDonHang("data/DonHang.csv", "data/ChiTietDonHang.csv");
+    dsnhaphang = fm.DocNhapHang("data/NhapHang.csv");
 }
 void OnlineStore::LuuDuLieu() const{
     FileManager fm;
-if(!fm.LuuSanPham(dssanpham, "SanPham.csv")){
+if(!fm.LuuSanPham(dssanpham, "data/SanPham.csv")){
     throw LoiFile("Khong luu duoc san pham");
     }
-if(!fm.LuuKhachHang(dskhachhang, "KhachHang.csv")){
+if(!fm.LuuKhachHang(dskhachhang, "data/KhachHang.csv")){
     throw LoiFile("Khong luu duoc khach hang");
     }
-if(!fm.LuuDonHang(dsdonhang, "DonHang.csv", "ChiTietDonHang.csv")){
+if(!fm.LuuDonHang(dsdonhang, "data/DonHang.csv", "data/ChiTietDonHang.csv")){
         throw LoiFile("Khong luu duoc don hang");
     }
-if(!fm.LuuNhapHang(dsnhaphang, "NhapHang.csv")){
+if(!fm.LuuNhapHang(dsnhaphang, "data/NhapHang.csv")){
         throw LoiFile("Khong luu duoc lich su nhap hang");
     }
 }

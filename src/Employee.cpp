@@ -1,5 +1,5 @@
 #include "Employee.h"
-#include "../Triet/OnlineStore.h"
+#include "OnlineStore.h"
 #include <iostream>
 #include <iomanip>
 #include "NhapLieu.h"

@@ -18,11 +18,7 @@
                 "-std=c++17",
                 "-g",
                 "-Wall",
-                "main.cpp",
-                "Hoang/*.cpp",
-                "Son/*.cpp",
-                "Thong/*.cpp",
-                "Triet/*.cpp",
+                "src/*.cpp",
                 "-o",
                 "bin/main.exe"
             ],

@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string>
-#include "../Son/Employee.h"
+#include "Employee.h"
 
 class OnlineStore;
 

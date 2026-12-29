@@ -6,11 +6,11 @@
 #include <iosfwd>
 #include <map>
 #include <algorithm>
-#include "../Hoang/product.h"
-#include "../Hoang/Order.h"
-#include "../Son/Customer.h"
-#include "../Son/Date.h"
-#include "../Thong/NhapHang.h"
+#include "product.h"
+#include "Order.h"
+#include "Customer.h"
+#include "Date.h"
+#include "NhapHang.h"
 class OnlineStore {
 private:
     std::vector<std::unique_ptr<Product>> dssanpham;

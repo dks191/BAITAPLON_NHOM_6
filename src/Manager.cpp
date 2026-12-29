@@ -1,11 +1,11 @@
 #include "Manager.h"
-#include "../Triet/OnlineStore.h"
-#include "../Son/Customer.h"
-#include "../Son/Date.h"
+#include "OnlineStore.h"
+#include "Customer.h"
+#include "Date.h"
 #include "product.h"
 #include <iostream>
 #include <iomanip>
-#include "../Son/NhapLieu.h"
+#include "NhapLieu.h"
 
 Manager::Manager() = default;
 
