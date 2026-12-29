@@ -4,8 +4,8 @@
 #include <vector>
 
 Order::Order(const std::string& ma, const std::string& maKH,
-            const std::vector<OrderItem>& dsChiTiet,const Date& ngay,
-            const std::string& trangthai)
+            const std::vector<OrderItem>& dsChiTiet,const Date& ngay
+           )
             : ma(ma),maKH(maKH),dsChiTiet(dsChiTiet),ngay(ngay){}
         
 
