@@ -6,7 +6,7 @@ Date::Date(int ngay, int thang, int nam)
 {
     if (hople(ngay,thang,nam) == 0)
     {
-        throw invalid_argument("Ngay, thang, nam khong hop le");
+        throw LoiDuLieu("Ngay, thang, nam khong hop le");
     }
     else 
     {
@@ -17,6 +17,39 @@ Date::Date(int ngay, int thang, int nam)
 }
 
 bool Date::hople(int ngay, int thang, int nam) const
+{
+    if (nam <= 0)
+        return 0;
+    else
+    {
+        if (thang <= 0 || thang >12)
+            return 0;
+
+        else if (thang == 2)
+        {
+            if ( nam % 400 == 0 || (nam % 100 != 0 && nam % 4==0))
+            {
+                if (ngay >29 || ngay <=0)
+                return 0;
+            }
+            else if (ngay >28 || ngay <=0)
+                return 0;
+        }
+        else if(thang == 4 || thang == 6 || thang == 9||thang ==11)
+        {
+            if (ngay > 30 || ngay <=0)
+            return 0;
+        }
+        else 
+        {
+            if(ngay >31 || ngay <=0)
+            return 0;
+        }
+    }
+    return 1;
+}
+
+bool Date::hople() const
 {
     if (nam <= 0)
         return 0;

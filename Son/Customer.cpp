@@ -6,7 +6,7 @@ Customer::Customer(const std::string& ma, const std::string& ten, const std::str
     this->ten = std::move(ten);
     if(sdt.size() > 10)
     {
-        throw std::invalid_argument("So dien thoai khong hop le");
+        throw DuLieuKhongHopLe("So dien thoai khong hop le");
     }
     else 
     this->sdt = std::move(sdt);
