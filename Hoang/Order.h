@@ -19,8 +19,7 @@ public:
         const std::string& ma,
         const std::string& maKH,
         const std::vector<OrderItem>& dsChiTiet,
-        const Date& ngay,
-        const std::string& trangthai
+        const Date& ngay
     );
     std::string GetMa() const;
     std::string GetMaKH() const;
