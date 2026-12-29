@@ -4,7 +4,7 @@
 #include <vector>
 #include <iosfwd>
 #include "OrderItem.h"
-#include "Date.h"
+#include "..\Son\Date.h"
 
 // Moi don hang co mot ma khach hang va it nhat mot chi tiet.
 class Order {
@@ -16,11 +16,11 @@ private:
 
 public:
     Order(
-        const std::string& ma,
-        const std::string& maKH,
-        const std::vector<OrderItem>& dsChiTiet,
-        const Date& ngay
-    );
+    const std::string& ma,
+    const std::string& maKH,
+    const std::vector<OrderItem>& dsChiTiet,
+    const Date& ngay
+);
     std::string GetMa() const;
     std::string GetMaKH() const;
     const std::vector<OrderItem>& GetDanhSachChiTiet() const;

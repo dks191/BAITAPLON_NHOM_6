@@ -167,5 +167,5 @@ datein:
         cout << "Khong hop le, vui long nhap lai" << endl;
         goto datein;
     }
-        
+    return i;
 }

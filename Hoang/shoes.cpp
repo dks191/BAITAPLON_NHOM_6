@@ -15,7 +15,6 @@ Shoes::~Shoes() {}
 
 int Shoes::GetSizeGiay() const { return sizegiay; }
 std::string Shoes::GetLoaiGiay() const { return loaigiay; }
-std::string Shoes::GetSize() const { return std::to_string(sizegiay); }
 
 void Shoes::SetSizeGiay(int sizegiay) {
     if (sizegiay > 0) this->sizegiay = sizegiay;

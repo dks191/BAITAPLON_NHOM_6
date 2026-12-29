@@ -10,7 +10,7 @@ protected:
     std::string tenSP;
     std::string ThuongHieu;
     std::string mauSac;
-    std::string chatlieu;
+    std::string ChatLieu;
     double gia;
     int soLuong;
 
@@ -21,7 +21,7 @@ public:
         std::string tenSP,
         std::string ThuongHieu,
         std::string mauSac,
-        std::string chatlieu,
+        std::string ChatLieu,
         double gia,
         int soLuong
     );
@@ -36,7 +36,6 @@ public:
     std::string GetMauSac() const;
     int GetSoLuong() const;
     void SetSoLuong(int soLuong);
-    std::string GetThuongHieu() const;
     virtual double GetGiaCuoi() const;
     virtual std::string GetTheLoai() const;
     virtual void NhapThongTin(std::istream& in);
@@ -45,5 +44,5 @@ public:
     bool operator<(const Product& other) const;
     friend std::ostream& operator<<(std::ostream& out, const Product& p);
     friend std::istream& operator>>(std::istream& in, Product& p);
-    virtual std::string GetSize() const;
+
 };

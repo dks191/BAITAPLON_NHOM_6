@@ -15,7 +15,6 @@ double Product::GetGia() const {return gia;}
 std::string Product::GetChatLieu() const { return ChatLieu;}
 std::string Product::GetMauSac() const {return mauSac;}
 int Product::GetSoLuong() const {return soLuong;}
-std::string Product::GetSize() const {return "";}
 
 void Product::SetSoLuong(int soLuong)
 {
@@ -61,13 +60,13 @@ void Product::NhapThongTin(std::istream& in) {
 
 void Product::XuatThongTin(std::ostream& out) const {
     out << "Ma SP: " << maSP
-        << " | Ten: " << tenSP
-        << " | Thuong hieu: " << ThuongHieu
-        << " | Mau: " << mauSac
-        << " | Chat lieu: " << ChatLieu
-        << " | The loai: " << GetTheLoai()
-        << " | Gia: " << GetGiaCuoi()
-        << " | SL: " << soLuong;
+        << "\nTen: " << tenSP
+        << "\nThuong hieu: " << ThuongHieu
+        << "\nMau: " << mauSac
+        << "\nChat lieu: " << ChatLieu
+        << "\nThe loai: " << GetTheLoai()
+        << "\nGia: " << GetGiaCuoi()
+        << "\nSL: " << soLuong;
 }
 
 bool Product::operator==(const Product& other) const {

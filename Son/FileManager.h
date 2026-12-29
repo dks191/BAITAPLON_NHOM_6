@@ -13,7 +13,7 @@
 #include "NgoaiLe.h"
 #include "Customer.h"
 #include "..\Hoang\Order.h"
-#include "NhapHang.h"
+#include "../Thong/NhapHang.h"
 
 // Đọc/ghi CSV; không ghi địa chỉ con trỏ vào file.
 class FileManager {
