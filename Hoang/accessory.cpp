@@ -20,7 +20,7 @@ std::string Accessory::GetTheLoai() const {return "Phu Kien";}
 
 void Accessory::XuatThongTin(std::ostream& o) const {
     Product::XuatThongTin(o);
-    o << "| Loai phu kien: " << loaiphukien;
+    o << "\nLoai phu kien: " << loaiphukien;
 }
 
 void Accessory::NhapThongTin(std::istream& i) {

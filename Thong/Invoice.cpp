@@ -29,7 +29,6 @@ void Invoice::InHoaDon(ostream& o) const {
         o << "Ma don hang    : " << donhang->GetMa() << "\n";
         o << "Ma khach hang  : " << donhang->GetMaKH() << "\n";
         o << "Ngay dat hang  : " << donhang->GetNgay() << "\n";
-        o << "Trang thai     : " << donhang->GetTrangThai() << "\n";
         o << "--------------------------------------------------\n";
         o << "CHI TIET SAN PHAM:\n";
 

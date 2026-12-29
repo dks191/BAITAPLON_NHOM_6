@@ -22,9 +22,7 @@ public:
     );
     ~Accessory();
     std::string GetLoaiPhuKien() const;
-    std::string GetChatLieu() const;
     void SetLoaiPhuKien(const std::string& loaiphukien);
-    void SetChatLieu(const std::string& ChatLieu);
     std::string GetTheLoai() const override;
     void XuatThongTin(std::ostream& o) const override;
     void NhapThongTin(std::istream& i) override;

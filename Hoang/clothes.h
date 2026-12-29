@@ -25,10 +25,8 @@ public:
     );
     ~Clothes();
     bool CheckNgoaiLe(std::string i);
-    std::string GetChatLieu() const;
     std::string GetKieuDang() const;
     std::string GetGioiTinh() const;
-    void SetChatLieu(const std::string& ChatLieu);
     void SetKieuDang(const std::string& kieudang);
     void SetGioiTinh(const std::string& gioitinh);
     std::string GetTheLoai() const override;

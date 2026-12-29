@@ -2,6 +2,7 @@
 #include "../Triet/OnlineStore.h"
 #include <iostream>
 #include <iomanip>
+#include "NhapLieu.h"
 
 Employee::Employee() = default;
 
@@ -25,7 +26,7 @@ void Employee::Menu(OnlineStore& store)
         std::cout << "0. Dang xuat\n";
         std::cout << "====================================\n";
         std::cout << "Nhap lua chon: ";
-        std::cin >> chon;
+        chon = NhapLuaChon();
 
         switch (chon)
         {
@@ -69,7 +70,7 @@ void Employee::MenuSanPham(OnlineStore& store)
         std::cout << "0. Quay lai\n";
         std::cout << "======================================\n";
         std::cout << "Nhap lua chon: ";
-        std::cin >> chon;
+        chon = NhapLuaChon();
 
         switch (chon)
         {
@@ -78,9 +79,8 @@ void Employee::MenuSanPham(OnlineStore& store)
                 break;
 
             case 2:
-                if (store.ThemSanPham())
-                    std::cout << "Them san pham thanh cong!\n";
-                else
+                // ThemSanPham da tu in thong bao thanh cong
+                if (!store.ThemSanPham())
                     std::cout << "Them san pham that bai!\n";
 
                 break;
@@ -122,7 +122,7 @@ void Employee::MenuTraCuuKhachHang(OnlineStore& store)
         std::cout << "0. Quay lai\n";
         std::cout << "========================================\n";
         std::cout << "Nhap lua chon: ";
-        std::cin >> chon;
+        chon = NhapLuaChon();
 
         switch (chon)
         {
@@ -160,7 +160,8 @@ void Employee::MenuTraCuuKhachHang(OnlineStore& store)
 
                 std::cout << "\n===== LICH SU MUA HANG =====\n";
 
-                store.XemLichSuMuaHang(maKH, std::cout);
+                if (!store.XemLichSuMuaHang(maKH, std::cout))
+                    std::cout << "Khach hang chua co don hang nao!\n";
 
                 break;
 
@@ -181,6 +182,7 @@ void Employee::MenuDonHang(OnlineStore& store)
     std::cout << "\n========== DANH SACH DON HANG ==========\n";
 
     store.XemDanhSachDonHang(std::cout);
+    
 }
 
 // ================= TIM KIEM SAN PHAM =================
@@ -194,6 +196,7 @@ void Employee::MenuTimKiem(const OnlineStore& store)
         std::cout << "\n========== TIM KIEM SAN PHAM ==========\n";
         std::cout << "Nhap ma san pham (0 de quay lai): ";
         std::cin >> maSP;
+        XoaManHinh();
 
         if (maSP == "0")
             return;

@@ -4,7 +4,7 @@
 
 OrderItem::OrderItem(const std::string& maSP,const std::string& tenSP,
                     int soLuong,double donGiaMua)
-                    : maSP(maSP),tenSP(tenSP),soLuong(0),donGiaMua(0) {}
+                    : maSP(maSP),tenSP(tenSP),soLuong(soLuong),donGiaMua(donGiaMua) {}
 
 std::string OrderItem::GetMaSP() const {return maSP;}
 std::string OrderItem::GetTenSP() const {return tenSP;}

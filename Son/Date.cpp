@@ -1,4 +1,5 @@
 #include "Date.h"
+#include <limits>
 
 Date::Date(): ngay{1},thang{1},nam{2000}{}
 
@@ -152,20 +153,28 @@ ostream& operator<<(ostream& o, const Date& date)
 
 istream& operator>>(istream & i, Date & date)
 {
-    char c1,c2;
     int ngay,thang,nam;
-    
-datein:
-    i >> ngay >> c1 >> thang >> c2 >> nam;
 
-    if ( (c1 == ' ' && c2 == ' ') || (c1 == '/' && c2 == '/') && date.hople(ngay,thang,nam))
+    // chap nhan ca d/m/y va d m y; nhap sai thi nhap lai
+    while (true)
+    {
+        bool docDuoc = static_cast<bool>(i >> ngay);
+        if (docDuoc && i.peek() == '/') i.get();
+        docDuoc = docDuoc && (i >> thang);
+        if (docDuoc && i.peek() == '/') i.get();
+        docDuoc = docDuoc && (i >> nam);
+
+        if (docDuoc && date.hople(ngay,thang,nam))
         {
             date.setnew(ngay,thang,nam);
+            return i;
         }
-    else 
-    {
-        cout << "Khong hop le, vui long nhap lai" << endl;
-        goto datein;
+
+        if (i.eof())
+            return i;
+
+        i.clear();
+        i.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Khong hop le, vui long nhap lai (dd/mm/yyyy): ";
     }
-    return i;
 }

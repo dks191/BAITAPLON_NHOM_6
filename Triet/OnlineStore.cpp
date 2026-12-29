@@ -8,6 +8,7 @@
 #include <limits>
 #include <utility>
 #include "../Son/FileManager.h"
+#include "../Son/NhapLieu.h"
 OnlineStore::OnlineStore() = default;
 
 void OnlineStore::SetNgayHienTai(const Date& ngay)
@@ -97,7 +98,7 @@ const Date& homnay){
     std::string maDH;
     bool trungMa;
     do{
-        maDH = "DH" + std::to_string(stt);
+        maDH = "DH" + std::string(stt < 10 ? "00" : (stt < 100 ? "0" : "")) + std::to_string(stt);
         trungMa = false;
         for (const Order& dh : dsdonhang){
             if (dh.GetMa() == maDH){
@@ -120,7 +121,7 @@ bool OnlineStore::XemLichSuMuaHang(const std::string& ma, std::ostream& out)cons
     bool timThay = false;
     for (const Order& dh : dsdonhang){
         if (dh.GetMaKH() == ma){
-            out << dh << '\n';
+            out << dh << "\n\n";   // moi don hang cach nhau 1 dong trong
             timThay = true;
         }
     }
@@ -139,8 +140,7 @@ bool OnlineStore::ThemSanPham(){
     std::cout << "2. Giay dep\n";
     std::cout << "3. Phu kien\n";
     std::cout << "Nhap loai san pham: ";
-    std::cin >> luachon;    
-    std::cin.ignore();
+    luachon = NhapLuaChon();    
     switch(luachon){
         case 1:
         sp = std::make_unique<Clothes>();
@@ -188,7 +188,7 @@ bool OnlineStore::SuaSanPham()
     std::getline(std::cin >> std::ws, chatlieu);
 
     std::cout << "Nhap gia moi: ";
-    std::cin >> gia;
+    gia = NhapSoThuc();
 
     if (gia < 0 || chatlieu.empty())
     {
@@ -223,7 +223,7 @@ void OnlineStore::XemDanhSachDonHang(std::ostream& out) const{
     }
     out << "DANH SACH DON HANG:\n";
     for(const Order& dh : dsdonhang){
-        out << dh << '\n';
+        out << dh << "\n\n";   // moi don hang cach nhau 1 dong trong
     }
 }
 void OnlineStore::DocDuLieu(){

@@ -5,6 +5,7 @@
 #include "product.h"
 #include <iostream>
 #include <iomanip>
+#include "../Son/NhapLieu.h"
 
 Manager::Manager() = default;
 
@@ -30,7 +31,7 @@ void Manager::Menu(OnlineStore& store)
         std::cout << "0. Dang xuat\n";
         std::cout << "==================================\n";
         std::cout << "Nhap lua chon: ";
-        std::cin >> chon;
+        chon = NhapLuaChon();
 
         switch (chon)
         {
@@ -78,7 +79,7 @@ void Manager::MenuKhachHang(OnlineStore& store)
         std::cout << "0. Quay lai\n";
         std::cout << "========================================\n";
         std::cout << "Nhap lua chon: ";
-        std::cin >> chon;
+        chon = NhapLuaChon();
 
         switch (chon)
         {
@@ -104,12 +105,20 @@ void Manager::MenuKhachHang(OnlineStore& store)
                 std::cout << "Nhap dia chi: ";
                 std::getline(std::cin >> std::ws, diachi);
 
-                Customer kh(maKH, ten, sdt, diachi);
+                try
+                {
+                    // Customer nem LoiDuLieu neu SDT khong hop le
+                    Customer kh(maKH, ten, sdt, diachi);
 
-                if (store.ThemKhachHang(kh))
-                    std::cout << "Them khach hang thanh cong!\n";
-                else
-                    std::cout << "Them khach hang that bai!\n";
+                    if (store.ThemKhachHang(kh))
+                        std::cout << "Them khach hang thanh cong!\n";
+                    else
+                        std::cout << "Them khach hang that bai!\n";
+                }
+                catch (const std::exception& e)
+                {
+                    std::cout << "Them khach hang that bai: " << e.what() << '\n';
+                }
 
                 break;
             }
@@ -141,6 +150,7 @@ void Manager::MenuNhapHang(OnlineStore& store)
 
     std::cout << "\nNhap ma san pham (0 de quay lai): ";
     std::cin >> maSP;
+    XoaManHinh();
 
     if (maSP == "0")
         return;
@@ -160,7 +170,7 @@ void Manager::MenuNhapHang(OnlineStore& store)
     std::cout << "Ngay nhap: " << store.GetNgayHienTai() << '\n';
 
     std::cout << "Nhap so luong nhap: ";
-    std::cin >> soluong;
+    soluong = NhapSoNguyen();
 
     if (store.NhapThemHang(maSP, soluong, store.GetNgayHienTai()))
     {
@@ -192,7 +202,7 @@ void Manager::MenuThongKe(OnlineStore& store)
         std::cout << "0. Quay lai\n";
         std::cout << "=========================================\n";
         std::cout << "Nhap lua chon: ";
-        std::cin >> chon;
+        chon = NhapLuaChon();
 
         switch (chon)
         {
@@ -232,7 +242,7 @@ void Manager::MenuThongKe(OnlineStore& store)
                 int n;
 
                 std::cout << "Nhap so luong san pham top: ";
-                std::cin >> n;
+                n = NhapSoNguyen();
 
                 auto ds = store.TopBanChay(n);
 
@@ -277,7 +287,7 @@ void Manager::MenuThongKe(OnlineStore& store)
                 int nguong;
 
                 std::cout << "Nhap nguong sap het hang: ";
-                std::cin >> nguong;
+                nguong = NhapSoNguyen();
 
                 auto ds = store.SapHetHang(nguong);
 

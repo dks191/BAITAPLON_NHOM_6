@@ -16,7 +16,6 @@ bool Clothes::CheckNgoaiLe(std::string i) {
     return i == "S" || i == "M" || i == "L" || i == "XL" || i == "XXL";
 }
 
-std::string Clothes::GetChatLieu() const { return ChatLieu; }
 std::string Clothes::GetKieuDang() const { return kieudang; }
 std::string Clothes::GetGioiTinh() const { return gioitinh; }
 
@@ -27,8 +26,8 @@ std::string Clothes::GetTheLoai() const { return "Quan ao"; }
 
 void Clothes::XuatThongTin(std::ostream& o) const {
     Product::XuatThongTin(o);          // in phần chung trước
-    o << " | Kieu dang: " << kieudang
-      << " | Gioi tinh: " << gioitinh;
+    o << "\nKieu dang: " << kieudang
+      << "\nGioi tinh: " << gioitinh;
 }
 
 void Clothes::NhapThongTin(std::istream& i) {

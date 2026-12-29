@@ -28,8 +28,8 @@ std::string Shoes::GetTheLoai() const { return "Giay"; }
 
 void Shoes::XuatThongTin(std::ostream& o) const {
     Product::XuatThongTin(o);
-    o << " | Size giay: " << sizegiay
-      << " | Loai giay: " << loaigiay;
+    o << "\nSize giay: " << sizegiay
+      << "\nLoai giay: " << loaigiay;
 }
 
 void Shoes::NhapThongTin(std::istream& i) {

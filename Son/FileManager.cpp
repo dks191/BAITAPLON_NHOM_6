@@ -1,27 +1,29 @@
 #include "FileManager.h"
+#include <iomanip>
 //Luu San Pham vao
 bool FileManager::LuuSanPham(const std::vector<std::unique_ptr<Product>>& ds, const std::string& tenfile) const
 {
     std::fstream fileout(tenfile,std::ios::out);
     if (!fileout.is_open())
-        throw LoiDuLieu("Khong mo duoc file !!");
+        throw LoiFile("Khong mo duoc file !!");
     else
     {
-        fileout << "loai,maSp,tenSp,ThuongHieu,mauSac,chatlieu,gia,soluong,kieudang,gioitinh,sizegiay,loaigiay,loaiphukien\n";
+        fileout << std::fixed << std::setprecision(0);
+        fileout << "loai,maSP,tenSP,ThuongHieu,mauSac,chatlieu,gia,soLuong,kieudang,gioitinh,sizegiay,loaigiay,loaiphukien\n";
         for( auto &sp : ds)
         {
             const Clothes* cl = dynamic_cast<const Clothes*>(sp.get());
             const Shoes* sh = dynamic_cast<const Shoes*>(sp.get());
             const Accessory* acc = dynamic_cast<const Accessory*>(sp.get());
-            // thuoc tinh chung
-            fileout << sp->GetTheLoai() << "," 
+            // thuoc tinh chung (ten loai phai khop voi DocSanPham)
+            fileout << (cl != nullptr ? "Clothes" : (sh != nullptr ? "Shoes" : "Accessory")) << "," 
                     << sp->GetMaSP() << ","
                     << sp->GetTenSP() << ","
                     << sp->GetThuongHieu() << ","
                     << sp->GetMauSac() << ","
                     << sp->GetChatLieu() << ","
-                    << sp->GetSoLuong() << ","
-                    << sp->GetGia() << "," ;
+                    << sp->GetGia() << ","
+                    << sp->GetSoLuong() << ",";
                 
             // thuoc tinh rieng
             if (cl != nullptr)
@@ -41,7 +43,7 @@ bool FileManager::LuuSanPham(const std::vector<std::unique_ptr<Product>>& ds, co
             else 
             {
                 fileout << "-,-,-,-,"
-                        << acc ->GetLoaiPhuKien();
+                        << (acc != nullptr ? acc->GetLoaiPhuKien() : std::string("-"));
             }
             fileout << "\n";
         }
@@ -59,6 +61,8 @@ std::vector<std::unique_ptr<Product>> FileManager::DocSanPham(const std::string 
         std::getline(filein,dong);
         while(std::getline(filein,dong))
         {
+            if (dong.empty() || dong == "\r")
+                continue;
             std::vector<std::string> data;
             std::stringstream ss(dong);
             while (std::getline(ss,truong,','))
@@ -146,6 +150,8 @@ std::vector<NhapHang> FileManager::DocNhapHang(const std::string& tenfile) const
         while (std::getline(filein,dong))
         {
             std::stringstream ss(dong);
+            if (dong.empty() || dong == "\r")
+                continue;
             std::string ngay,ma,sl;
             std::getline (ss,ngay,',');
             std::getline(ss,ma,',');
@@ -190,6 +196,8 @@ std::vector<Order> FileManager::DocDonHang(const std::string& tepDonHang, const 
 
         while(std::getline(filect,linect))
         {
+            if (linect.empty() || linect == "\r")
+                continue;
             std::stringstream ssct(linect);
             std::string madh, masp, tensp, sl ,gia;
             std::getline(ssct,madh,',');
@@ -217,6 +225,8 @@ std::vector<Order> FileManager::DocDonHang(const std::string& tepDonHang, const 
 
         while(std::getline(filedh,linedh))
         {
+            if (linedh.empty() || linedh == "\r")
+                continue;
             std::stringstream ssdh(linedh);
             std::getline(ssdh,madh,',');
             std::getline(ssdh,maKH,',');
@@ -252,6 +262,7 @@ bool FileManager::LuuDonHang(const std::vector<Order>& ds, const std::string& te
 
     if(filedh.is_open() && filect.is_open())
     {
+        filect << std::fixed << std::setprecision(0);
         filedh << "ma,maKH,ngay\n";
         filect << "maDH,maSP,tenSP,soLuong,donGiaMua\n";
 
@@ -284,6 +295,8 @@ std::vector<Customer> FileManager::DocKhachHang(const std::string& tenfile) cons
         std::getline(filekh,dong);
         while(std::getline(filekh,dong))
         {
+            if (dong.empty() || dong == "\r")
+                continue;
             std::string ma,ten,sdt,diachi;
             std::stringstream ss(dong);
             std::getline(ss,ma,',');

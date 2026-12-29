@@ -1,5 +1,7 @@
 #include "User.h"
 
+User::User() = default;
+
 User::User(const std::string& ma, const std::string& ten)
 {
     this->ma = std::move(ma);

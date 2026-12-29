@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Tao thu muc bin",
+            "type": "process",
+            "command": "cmd",
+            "args": ["/c", "if not exist bin mkdir bin"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": { "reveal": "silent" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build main",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "-Wall",
+                "main.cpp",
+                "Hoang/*.cpp",
+                "Son/*.cpp",
+                "Thong/*.cpp",
+                "Triet/*.cpp",
+                "-o",
+                "bin/main.exe"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": "Tao thu muc bin",
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "silent", "clear": true },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}
