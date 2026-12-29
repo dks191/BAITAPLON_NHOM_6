@@ -2,12 +2,13 @@
 
 #include <string>
 #include <iosfwd>
-#include "Product.h"
+#include "product.h"
 
 class Clothes : public Product {
 private:
     std::string kieudang;
     std::string gioitinh;
+    std::string size;
 
 public:
     Clothes();
@@ -19,6 +20,7 @@ public:
         const std::string& ChatLieu,
         double gia,
         int soLuong,
+        const std::string& size,
         const std::string& kieudang,
         const std::string& gioitinh
     );
