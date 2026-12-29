@@ -8,6 +8,7 @@ bool FileManager::LuuSanPham(const std::vector<std::unique_ptr<Product>>& ds, co
     else
     {
         fileout << "loai,maSp,tenSp,ThuongHieu,mauSac,chatlieu,gia,soluong,kieudang,gioitinh,sizegiay,loaigiay,loaiphukien\n";
+        
     }
 }
 //Doc file san pham

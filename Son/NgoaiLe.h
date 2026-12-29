@@ -3,17 +3,17 @@
 #include <stdexcept>
 #include <string>
 
-class InvalidDataException : public std::runtime_error {
+class LoiDuLieu : public std::runtime_error {
 public:
-    InvalidDataException(const std::string& message);
+    LoiDuLieu(const std::string& message);
 };
 
-class InsufficientStockException : public std::runtime_error {
+class LoiTonKho : public std::runtime_error {
 public:
-    InsufficientStockException(const std::string& message);
+    LoiTonKho(const std::string& message);
 };
 
-class FileException : public std::runtime_error {
+class LoiFile : public std::runtime_error {
 public:
-    FileException(const std::string& message);
+    LoiFile(const std::string& message);
 };
