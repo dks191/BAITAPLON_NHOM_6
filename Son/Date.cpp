@@ -16,6 +16,27 @@ Date::Date(int ngay, int thang, int nam)
     }
 }
 
+Date::Date(std::string &date)
+{
+    std::stringstream ss(date);
+    std::string sngay,sthang,snam;
+    std::getline(ss,sngay,'/');
+    std::getline(ss,sthang,'/');
+    std::getline(ss,snam);
+    int ngay = std::stoi(sngay);
+    int thang = std::stoi(sthang);
+    int nam = std::stoi(snam);
+    if(hople(ngay,thang,nam) ==0)
+    {
+        throw LoiDuLieu("Ngay, thang, nam khong hop le");
+    }
+    else 
+    {
+        this->ngay = ngay;
+        this->thang = thang;
+        this->nam = nam;
+    }
+}
 bool Date::hople(int ngay, int thang, int nam) const
 {
     if (nam <= 0)

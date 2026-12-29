@@ -5,6 +5,7 @@
 #include <utility>
 #include <iosfwd>
 #include "User.h"
+#include "NgoaiLe.h"
 
 class OnlineStore;
 class Date;
