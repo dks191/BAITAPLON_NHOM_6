@@ -21,7 +21,7 @@ public:
         std::string tenSP,
         std::string ThuongHieu,
         std::string mauSac,
-        std::string chatlieu,
+        std::string ChatLieu,
         double gia,
         int soLuong
     );
