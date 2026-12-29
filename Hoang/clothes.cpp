@@ -18,11 +18,9 @@ bool Clothes::CheckNgoaiLe(std::string i) {
 }
 
 std::string Clothes::GetSize() const { return size; }
-std::string Clothes::GetChatLieu() const { return ChatLieu; }
 std::string Clothes::GetKieuDang() const { return kieudang; }
 std::string Clothes::GetGioiTinh() const { return gioitinh; }
 
-void Clothes::SetChatLieu(const std::string& ChatLieu) { this->ChatLieu = ChatLieu; }
 void Clothes::SetKieuDang(const std::string& kieudang) { this->kieudang = kieudang; }
 void Clothes::SetGioiTinh(const std::string& gioitinh) { this->gioitinh = gioitinh; }
 
