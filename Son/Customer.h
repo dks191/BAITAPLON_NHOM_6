@@ -7,11 +7,10 @@
 #include "User.h"
 
 class OnlineStore;
-class Product;
 class Date;
 class Order;
 
-// Mua nhieu san pham trong mot lan, khong luu gio hang.
+// Lịch sử mua hàng chỉ dùng mã của khách đang đăng nhập.
 class Customer : public User {
 private:
     std::string sdt;
@@ -27,6 +26,7 @@ public:
     void SetSDT(const std::string& sdt);
     void SetDiaChi(const std::string& diachi);
     bool KiemTraSDT() const;
+<<<<<<< HEAD
     std::vector<Product*> TimKiemSanPham(
         const OnlineStore& store,
         const std::string& loai,
@@ -35,6 +35,9 @@ public:
         double giatu,
         double giaden
     ) const;
+=======
+    bool XemLichSuMuaHang(const OnlineStore& store, std::ostream& out) const;
+>>>>>>> cbdf1b50b29502a8ff32b9cc17e3b0250a4b4eca
     Order* MuaNgay(OnlineStore& store, const std::vector<std::pair<std::string, int>>& dsMua, const Date& homnay);
     bool operator==(const Customer& c) const;
     friend std::ostream& operator<<(std::ostream& o, const Customer& c);

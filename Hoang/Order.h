@@ -29,3 +29,4 @@ public:
     double TinhTongTien() const;
     friend std::ostream& operator<<(std::ostream& o, const Order& od);
 };
+

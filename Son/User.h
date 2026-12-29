@@ -4,7 +4,6 @@
 
 class OnlineStore;
 
-// Lop co so truu tuong cho cac vai tro nguoi dung.
 class User {
 protected:
     std::string ma;

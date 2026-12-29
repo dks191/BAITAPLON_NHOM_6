@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <iomanip>
+#include "NgoaiLe.h"
 using namespace std;
 
 class Date
@@ -16,6 +17,7 @@ public:
     void setnew(int ngay,int thang, int nam);//done
 
     bool hople(int ngay, int thang, int nam) const;//done               // kiem tra ngay thang nam co hop le khong
+    bool hople() const;                                                 // kiem tra ngay thang hop le dung cho ham khac
 
     bool operator==(const Date& other) const;//done
     bool operator<(const Date& other) const;//done

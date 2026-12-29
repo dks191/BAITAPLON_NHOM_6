@@ -3,13 +3,14 @@
 #include <string>
 #include <iosfwd>
 
+// Lớp cơ sở đa hình; chất liệu dùng chung; chỉ Shoes có size giày.
 class Product {
 protected:
     std::string maSP;
     std::string tenSP;
     std::string ThuongHieu;
     std::string mauSac;
-    std::string ChatLieu;
+    std::string chatlieu;
     double gia;
     int soLuong;
 
@@ -20,7 +21,7 @@ public:
         std::string tenSP,
         std::string ThuongHieu,
         std::string mauSac,
-        std::string ChatLieu,
+        std::string chatlieu,
         double gia,
         int soLuong
     );
@@ -29,10 +30,13 @@ public:
     std::string GetTenSP() const;
     std::string GetThuongHieu() const;
     double GetGia() const;
+    void SetGia(double gia);
     std::string GetChatLieu() const;
+    void SetChatLieu(const std::string& chatlieu);
     std::string GetMauSac() const;
     int GetSoLuong() const;
     void SetSoLuong(int soLuong);
+    std::string GetThuongHieu() const;
     virtual double GetGiaCuoi() const;
     virtual std::string GetTheLoai() const;
     virtual void NhapThongTin(std::istream& in);
