@@ -27,7 +27,18 @@ public:
     void SetSDT(const std::string& sdt);
     void SetDiaChi(const std::string& diachi);
     bool KiemTraSDT() const;
+<<<<<<< HEAD
+    std::vector<Product*> TimKiemSanPham(
+        const OnlineStore& store,
+        const std::string& loai,
+        const std::string& size, //phần size này không được gọi trong product vì size để riêng cho các lớp con,vậy nên gọi size thông qua product như này đc ko?//
+        const std::string& mau,
+        double giatu,
+        double giaden
+    ) const;
+=======
     bool XemLichSuMuaHang(const OnlineStore& store, std::ostream& out) const;
+>>>>>>> cbdf1b50b29502a8ff32b9cc17e3b0250a4b4eca
     Order* MuaNgay(OnlineStore& store, const std::vector<std::pair<std::string, int>>& dsMua, const Date& homnay);
     bool operator==(const Customer& c) const;
     friend std::ostream& operator<<(std::ostream& o, const Customer& c);

@@ -25,7 +25,7 @@ public:
     std::vector<NhapHang> DocNhapHang(const std::string& tenfile) const;//done
 
     bool LuuKhachHang(const std::vector<Customer>& ds, const std::string& tenfile) const;
-    std::vector<Customer> DocKhachHang(const std::string& tenfile) const;
+    std::vector<Customer> DocKhachHang(const std::string& tenfile) const;//done
 
     bool LuuDonHang(const std::vector<Order>& ds, const std::string& tepDonHang, const std::string& tepChiTiet) const;//done
     std::vector<Order> DocDonHang(const std::string& tepDonHang, const std::string& tepChiTiet) const;//done

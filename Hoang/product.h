@@ -28,6 +28,7 @@ public:
     virtual ~Product() = default;
     std::string GetMaSP() const;
     std::string GetTenSP() const;
+    std::string GetThuongHieu() const;
     double GetGia() const;
     void SetGia(double gia);
     std::string GetChatLieu() const;
@@ -44,4 +45,5 @@ public:
     bool operator<(const Product& other) const;
     friend std::ostream& operator<<(std::ostream& out, const Product& p);
     friend std::istream& operator>>(std::istream& in, Product& p);
+    virtual std::string GetSize() const;
 };
