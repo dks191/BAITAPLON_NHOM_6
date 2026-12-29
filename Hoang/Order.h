@@ -13,8 +13,6 @@ private:
     std::string maKH;
     std::vector<OrderItem> dsChiTiet;
     Date ngay;
-    std::string trangthai;
-    bool IsChuyenHopLe(const std::string& ttmoi) const;
 
 public:
     Order(
@@ -28,9 +26,7 @@ public:
     std::string GetMaKH() const;
     const std::vector<OrderItem>& GetDanhSachChiTiet() const;
     Date GetNgay() const;
-    std::string GetTrangThai() const;
     double TinhTongTien() const;
-    bool SetTrangThai(const std::string& ttmoi);
     friend std::ostream& operator<<(std::ostream& o, const Order& od);
 };
 
