@@ -34,7 +34,7 @@ public:
     bool XemLichSuMuaHang(const std::string& ma, std::ostream& out) const;
     // ==================== 2. NHAN VIEN ====================
     bool ThemSanPham();
-    bool SuaSanPham(const std::string& ma);
-    bool XoaSanPham(const std::string& ma);
+    bool SuaSanPham();
+    bool XoaSanPham();
     void XemDanhSachDonHang(std::ostream& out) const;
 };
