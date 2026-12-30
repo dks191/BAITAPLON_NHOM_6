@@ -1,11 +1,12 @@
 #include "User.h"
+#include "NgoaiLe.h"
 
-User::User() = default;
+User::User() {}
 
 User::User(const std::string& ma, const std::string& ten)
 {
-    this->ma = std::move(ma);
-    this->ten = std::move(ten);
+    this->ma = ma;
+    this->ten = ten;
 }
 
 std::string User::GetMa() const
@@ -18,8 +19,11 @@ std::string User::GetTen() const
     return ten;
 }
 
-void User::SetTen(const std::string& ten)
+void User::SetTen(const std::string& tenMoi)
 {
-    this->ten = ten;
+    if (tenMoi.empty())
+    {
+        throw LoiDuLieu("Ten nguoi dung khong duoc rong!");
+    }
+    ten = tenMoi;
 }
-

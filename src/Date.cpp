@@ -1,180 +1,185 @@
 #include "Date.h"
+#include "NgoaiLe.h"
 #include <limits>
+#include <sstream>
 
-Date::Date(): ngay{1},thang{1},nam{2000}{}
-
-Date::Date(int ngay, int thang, int nam)
+Date::Date()
 {
-    if (hople(ngay,thang,nam) == 0)
-    {
-        throw LoiDuLieu("Ngay, thang, nam khong hop le");
-    }
-    else 
-    {
-        this->ngay = ngay;
-        this->thang = thang;
-        this->nam = nam;
-    }
+    ngay = 1;
+    thang = 1;
+    nam = 2000;
 }
 
-Date::Date(std::string &date)
+bool Date::hople(int d, int m, int y)
 {
-    std::stringstream ss(date);
-    std::string sngay,sthang,snam;
-    std::getline(ss,sngay,'/');
-    std::getline(ss,sthang,'/');
-    std::getline(ss,snam);
-    int ngay = std::stoi(sngay);
-    int thang = std::stoi(sthang);
-    int nam = std::stoi(snam);
-    if(hople(ngay,thang,nam) ==0)
+    if (y <= 0)
     {
-        throw LoiDuLieu("Ngay, thang, nam khong hop le");
+        return false;
     }
-    else 
+    if (m < 1 || m > 12)
     {
-        this->ngay = ngay;
-        this->thang = thang;
-        this->nam = nam;
+        return false;
     }
-}
-bool Date::hople(int ngay, int thang, int nam) const
-{
-    if (nam <= 0)
-        return 0;
-    else
+    if (d < 1)
     {
-        if (thang <= 0 || thang >12)
-            return 0;
+        return false;
+    }
 
-        else if (thang == 2)
+    int soNgayTrongThang = 31;
+    if (m == 4 || m == 6 || m == 9 || m == 11)
+    {
+        soNgayTrongThang = 30;
+    }
+    else if (m == 2)
+    {
+        bool laNamNhuan = (y % 400 == 0) || (y % 100 != 0 && y % 4 == 0);
+        if (laNamNhuan)
         {
-            if ( nam % 400 == 0 || (nam % 100 != 0 && nam % 4==0))
-            {
-                if (ngay >29 || ngay <=0)
-                return 0;
-            }
-            else if (ngay >28 || ngay <=0)
-                return 0;
+            soNgayTrongThang = 29;
         }
-        else if(thang == 4 || thang == 6 || thang == 9||thang ==11)
+        else
         {
-            if (ngay > 30 || ngay <=0)
-            return 0;
-        }
-        else 
-        {
-            if(ngay >31 || ngay <=0)
-            return 0;
+            soNgayTrongThang = 28;
         }
     }
-    return 1;
+
+    if (d > soNgayTrongThang)
+    {
+        return false;
+    }
+    return true;
 }
 
 bool Date::hople() const
 {
-    if (nam <= 0)
-        return 0;
-    else
-    {
-        if (thang <= 0 || thang >12)
-            return 0;
+    return Date::hople(ngay, thang, nam);
+}
 
-        else if (thang == 2)
+Date::Date(int d, int m, int y)
+{
+    ngay = 1;
+    thang = 1;
+    nam = 2000;
+    setnew(d, m, y);
+}
+
+Date::Date(const std::string& chuoiNgay)
+{
+    ngay = 1;
+    thang = 1;
+    nam = 2000;
+
+    // Kiem tra chuoi chi gom chu so va dung 2 dau '/'
+    int soDauGach = 0;
+    for (char c : chuoiNgay)
+    {
+        if (c == '/')
         {
-            if ( nam % 400 == 0 || (nam % 100 != 0 && nam % 4==0))
-            {
-                if (ngay >29 || ngay <=0)
-                return 0;
-            }
-            else if (ngay >28 || ngay <=0)
-                return 0;
+            soDauGach++;
         }
-        else if(thang == 4 || thang == 6 || thang == 9||thang ==11)
+        else if (c < '0' || c > '9')
         {
-            if (ngay > 30 || ngay <=0)
-            return 0;
-        }
-        else 
-        {
-            if(ngay >31 || ngay <=0)
-            return 0;
+            throw LoiDuLieu("Sai dinh dang ngay (dd/mm/yyyy)!");
         }
     }
-    return 1;
-}
-
-void Date::setnew(int ngay, int thang, int nam)
-{
-    if (hople(ngay,thang,nam) == 0)
-        throw invalid_argument("Ngay, thang, nam moi khong hop le");
-    else
+    if (soDauGach != 2 || chuoiNgay.empty() ||
+        chuoiNgay.front() == '/' || chuoiNgay.back() == '/')
     {
-        this->ngay = ngay;
-        this->thang = thang;
-        this->nam = nam;
-    } 
-}
-
-bool Date::operator==(const Date& other) const{
-    if (ngay == other.ngay && thang == other.thang && nam == other.nam)
-        return 1;
-    return 0;
-}
-
-bool Date::operator<(const Date&other) const{
-    if(nam > other.nam)
-        return 0;
-    else if (nam < other.nam)
-        return 1;
-    else 
-    {
-        if (thang > other.thang)
-            return 0;
-        else if (thang < other.thang)
-            return 1;
-        else 
-        {
-            if (ngay > other.ngay)
-                return 0;
-            else if(ngay < other.ngay)
-                return 1;
-        }
+        throw LoiDuLieu("Sai dinh dang ngay (dd/mm/yyyy)!");
     }
-    return 0;
+
+    std::stringstream ss(chuoiNgay);
+    std::string sNgay, sThang, sNam;
+    std::getline(ss, sNgay, '/');
+    std::getline(ss, sThang, '/');
+    std::getline(ss, sNam);
+
+    if (sNgay.empty() || sThang.empty() || sNam.empty())
+    {
+        throw LoiDuLieu("Sai dinh dang ngay (dd/mm/yyyy)!");
+    }
+
+    int d = std::stoi(sNgay);
+    int m = std::stoi(sThang);
+    int y = std::stoi(sNam);
+    setnew(d, m, y);
 }
 
-ostream& operator<<(ostream& o, const Date& date)
+void Date::setnew(int d, int m, int y)
 {
-    o << setfill('0') << setw(2) << date.ngay <<"/"<< setw(2) << date.thang << "/" <<date.nam;
-    o << setfill(' ');
-    return o;
+    if (!Date::hople(d, m, y))
+    {
+        throw LoiDuLieu("Ngay, thang, nam khong hop le!");
+    }
+    ngay = d;
+    thang = m;
+    nam = y;
 }
 
-istream& operator>>(istream & i, Date & date)
+bool Date::operator==(const Date& other) const
 {
-    int ngay,thang,nam;
+    return (ngay == other.ngay) && (thang == other.thang) && (nam == other.nam);
+}
 
-    // chap nhan ca d/m/y va d m y; nhap sai thi nhap lai
+bool Date::operator<(const Date& other) const
+{
+    if (nam != other.nam)
+    {
+        return nam < other.nam;
+    }
+    if (thang != other.thang)
+    {
+        return thang < other.thang;
+    }
+    return ngay < other.ngay;
+}
+
+bool Date::operator<=(const Date& other) const
+{
+    return (*this < other) || (*this == other);
+}
+
+std::ostream& operator<<(std::ostream& out, const Date& date)
+{
+    std::string ketQua;
+
+    if (date.ngay < 10)
+    {
+        ketQua += "0";
+    }
+    ketQua += std::to_string(date.ngay);
+    ketQua += "/";
+
+    if (date.thang < 10)
+    {
+        ketQua += "0";
+    }
+    ketQua += std::to_string(date.thang);
+    ketQua += "/";
+    ketQua += std::to_string(date.nam);
+
+    out << ketQua;
+    return out;
+}
+
+std::istream& operator>>(std::istream& in, Date& date)
+{
+    std::string chuoi;
     while (true)
     {
-        bool docDuoc = static_cast<bool>(i >> ngay);
-        if (docDuoc && i.peek() == '/') i.get();
-        docDuoc = docDuoc && (i >> thang);
-        if (docDuoc && i.peek() == '/') i.get();
-        docDuoc = docDuoc && (i >> nam);
-
-        if (docDuoc && date.hople(ngay,thang,nam))
+        in >> std::ws;
+        if (!std::getline(in, chuoi))
         {
-            date.setnew(ngay,thang,nam);
-            return i;
+            return in;
         }
-
-        if (i.eof())
-            return i;
-
-        i.clear();
-        i.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Khong hop le, vui long nhap lai (dd/mm/yyyy): ";
+        try
+        {
+            date = Date(chuoi);
+            return in;
+        }
+        catch (const std::exception& e)
+        {
+            std::cout << e.what() << " Vui long nhap lai (dd/mm/yyyy): ";
+        }
     }
 }

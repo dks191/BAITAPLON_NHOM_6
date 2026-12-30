@@ -1,16 +1,18 @@
 #pragma once
 
 #include <string>
-#include "Employee.h"
+#include "User.h"
 
 class OnlineStore;
 
-class Manager : public Employee
+// Manager ke thua truc tiep tu User (da bo lop Employee)
+class Manager : public User
 {
 private:
-    void MenuThongKe(OnlineStore& store);
-    void MenuNhapHang(OnlineStore& store);
+    void MenuSanPham(OnlineStore& store);
     void MenuKhachHang(OnlineStore& store);
+    void MenuNhapHang(OnlineStore& store);
+    void MenuThongKe(OnlineStore& store);
 
 public:
     Manager();

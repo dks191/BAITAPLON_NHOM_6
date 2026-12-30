@@ -1,70 +1,229 @@
 #include "Customer.h"
-#include "OnlineStore.h"
-#include "product.h"
-#include "Order.h"
-#include "Date.h"
-#include <iomanip>
+#include "Invoice.h"
+#include "NgoaiLe.h"
 #include "NhapLieu.h"
+#include "OnlineStore.h"
+#include "Order.h"
+#include "product.h"
+#include <iomanip>
 
 Customer::Customer() : User() {}
 
-Customer::Customer(const std::string& ma, const std::string& ten, const std::string& sdt, const std::string& diachi)
+bool Customer::KiemTraSDT(const std::string& soDT)
 {
-    this->ma = std::move(ma);
-    this->ten = std::move(ten);
-    if(sdt.size() !=  10)
+    if (soDT.size() != 10)
     {
-        throw LoiDuLieu("So dien thoai khong hop le");
+        return false;
     }
-    else 
-    this->sdt = std::move(sdt);
-    this->diachi = std::move(diachi);
-}
-bool Customer::MenuThongTinChiTiet(Product * sp,int &soluong)
-{
-    std::cout << "\n======= THONG TIN SAN PHAM =======\n";
-        sp->XuatThongTin(std::cout);
-        std::cout << '\n';
-
-        std::cout << "Nhap so luong muon mua (0 de quay lai): ";
-        soluong = NhapLuaChon();
-
-        if (soluong == 0)
-            return 0;
-        else if (soluong < 0)
+    if (soDT[0] != '0')
+    {
+        return false;
+    }
+    for (char c : soDT)
+    {
+        if (c < '0' || c > '9')
         {
-            std::cout << "So luong khong hop le !!\n";
-            return 0;
+            return false;
         }
-        return 1;
+    }
+    return true;
 }
 
-void Customer::MenuXacNhanDonHang(OnlineStore& store,const std::vector<std::pair<std::string, int>>& dsMua)
+bool Customer::KiemTraSDT() const
 {
-    double tongTien = 0;
-    int chon;
+    return Customer::KiemTraSDT(sdt);
+}
+
+Customer::Customer(const std::string& ma, const std::string& ten, const std::string& sdt, const std::string& diachi)
+    : User(ma, ten)
+{
+    if (ma.empty() || ten.empty() || diachi.empty())
+    {
+        throw LoiDuLieu("Thong tin khach hang khong duoc de trong!");
+    }
+    if (!Customer::KiemTraSDT(sdt))
+    {
+        throw LoiDuLieu("So dien thoai phai gom 10 chu so va bat dau bang 0!");
+    }
+    this->sdt = sdt;
+    this->diachi = diachi;
+}
+
+std::string Customer::GetSDT() const
+{
+    return sdt;
+}
+
+std::string Customer::GetDiaChi() const
+{
+    return diachi;
+}
+
+void Customer::SetSDT(const std::string& sdtMoi)
+{
+    if (!Customer::KiemTraSDT(sdtMoi))
+    {
+        throw LoiDuLieu("So dien thoai khong hop le!");
+    }
+    sdt = sdtMoi;
+}
+
+void Customer::SetDiaChi(const std::string& diaChiMoi)
+{
+    if (diaChiMoi.empty())
+    {
+        throw LoiDuLieu("Dia chi khong duoc rong!");
+    }
+    diachi = diaChiMoi;
+}
+
+std::string Customer::GetRole() const
+{
+    return "Customer";
+}
+
+Order* Customer::MuaNgay(OnlineStore& store, const std::vector<std::pair<std::string, int>>& dsMua, const Date& homnay)
+{
+    return store.TaoDonHang(ma, dsMua, homnay);
+}
+
+// Dem tong so luong cua mot ma san pham da co trong gio hang tam
+static int DemSoLuongTrongGio(const std::vector<std::pair<std::string, int>>& dsMua, const std::string& maSP)
+{
+    int tong = 0;
+    for (const auto& item : dsMua)
+    {
+        if (item.first == maSP)
+        {
+            tong += item.second;
+        }
+    }
+    return tong;
+}
+
+void Customer::MenuMuaHang(OnlineStore& store)
+{
+    std::vector<std::pair<std::string, int>> dsMua;
+
+    // Buoc 1: Chon tung san pham dua vao gio hang
+    while (true)
+    {
+        std::cout << "\n========================= MUA HANG =========================\n";
+        std::cout << std::left
+                  << std::setw(8)  << "Ma SP"
+                  << std::setw(24) << "Ten san pham"
+                  << std::setw(12) << "Gia"
+                  << std::setw(10) << "Ton kho"
+                  << std::setw(12) << "Trong gio"
+                  << "Con lai\n";
+        std::cout << "--------------------------------------------------------------------\n";
+
+        for (const auto& sp : store.GetDanhSachSP())
+        {
+            int tonKho = sp->GetSoLuong();
+            int trongGio = DemSoLuongTrongGio(dsMua, sp->GetMaSP());
+            int conLai = tonKho - trongGio;
+
+            std::cout << std::left
+                      << std::setw(8)  << sp->GetMaSP()
+                      << std::setw(24) << sp->GetTenSP()
+                      << std::setw(12) << sp->GetGiaCuoi();
+
+            if (tonKho == 0)
+            {
+                std::cout << std::setw(10) << "HET HANG";
+            }
+            else
+            {
+                std::cout << std::setw(10) << tonKho;
+            }
+
+            std::cout << std::setw(12) << trongGio;
+
+            if (conLai < 0)
+            {
+                std::cout << "VUOT KHO\n";
+            }
+            else
+            {
+                std::cout << conLai << '\n';
+            }
+        }
+
+        std::string maSP = NhapChuoi("\nNhap ma SP muon mua (\"-\" de xac nhan don): ");
+        XoaManHinh();
+
+        if (maSP == "-")
+        {
+            break;
+        }
+
+        Product* sp = store.TimSanPhamTheoMa(maSP);
+        if (sp == nullptr)
+        {
+            std::cout << "Khong tim thay ma san pham!\n";
+            continue;
+        }
+        if (sp->GetSoLuong() == 0)
+        {
+            std::cout << "San pham da het hang!\n";
+            continue;
+        }
+
+        int daChon = DemSoLuongTrongGio(dsMua, maSP);
+        int conLai = sp->GetSoLuong() - daChon;
+
+        std::cout << "\n======= THONG TIN SAN PHAM =======\n";
+        sp->XuatThongTin(std::cout);
+        std::cout << "\nTrong gio  : " << daChon;
+        std::cout << "\nCon lai    : " << conLai;
+        std::cout << "\n\nNhap so luong muon mua (0 de huy): ";
+
+        int soLuong = NhapLuaChon();
+        if (soLuong <= 0)
+        {
+            continue;
+        }
+
+        dsMua.push_back(std::make_pair(maSP, soLuong));
+        std::cout << "Da them " << sp->GetTenSP() << " x" << soLuong << " vao gio hang.\n";
+    }
 
     if (dsMua.empty())
-        return;
-
-    std::cout << "\n========== XAC NHAN DON HANG ==========\n";
-    std::cout << "Ma khach hang: " << GetMa() << '\n';
-    std::cout << "Ten khach hang: " << GetTen() << '\n';
-
-    std::cout << std::left << std::setw(10) << "Ma SP" << std::setw(25) << "Ten san pham" << std::setw(12) << "Don gia" << std::setw(8) << "SL" << "Thanh tien\n";
-
-    for (const auto& tmp : dsMua)
     {
-        Product* sp = store.TimSanPhamTheoMa(tmp.first);
-        double thanhTien = sp->GetGiaCuoi() * tmp.second;
+        return;
+    }
+
+    // Buoc 2: Hien thi gio hang de khach xac nhan
+    double tongTien = 0;
+    std::cout << "\n========== XAC NHAN DON HANG ==========\n";
+    std::cout << "Khach hang: " << ten << " (" << ma << ")\n";
+    std::cout << std::left
+              << std::setw(10) << "Ma SP"
+              << std::setw(25) << "Ten san pham"
+              << std::setw(12) << "Don gia"
+              << std::setw(8)  << "SL"
+              << "Thanh tien\n";
+
+    for (const auto& item : dsMua)
+    {
+        std::string maSP = item.first;
+        int soLuong = item.second;
+        Product* sp = store.TimSanPhamTheoMa(maSP);
+        if (sp == nullptr)
+        {
+            continue;
+        }
+
+        double thanhTien = sp->GetGiaCuoi() * soLuong;
+        tongTien += thanhTien;
+
         std::cout << std::left
-                  << std::setw(10) << tmp.first
+                  << std::setw(10) << maSP
                   << std::setw(25) << sp->GetTenSP()
                   << std::setw(12) << sp->GetGiaCuoi()
-                  << std::setw(8) << tmp.second
+                  << std::setw(8)  << soLuong
                   << thanhTien << '\n';
-
-        tongTien += thanhTien;
     }
 
     std::cout << "----------------------------------------\n";
@@ -73,183 +232,66 @@ void Customer::MenuXacNhanDonHang(OnlineStore& store,const std::vector<std::pair
     std::cout << "0. Huy giao dich\n";
     std::cout << "Nhap lua chon: ";
 
-    chon = NhapLuaChon();
-
-    if (chon != 1)
+    int xacNhan = NhapLuaChon();
+    if (xacNhan != 1)
     {
         std::cout << "Da huy giao dich!\n";
         return;
     }
 
+    // Buoc 3: Tao don hang va in hoa don (bat ngoai le neu vuot ton kho)
     try
-{
-    Order* od = MuaNgay(store, dsMua, store.GetNgayHienTai());
+    {
+        Order* od = MuaNgay(store, dsMua, store.GetNgayHienTai());
+        std::cout << "\n===== MUA HANG THANH CONG =====\n\n";
 
-    if (od != nullptr)
-    {
-        std::cout << "\n===== MUA HANG THANH CONG =====\n";
-        std::cout << "Ma don hang: " << od->GetMa() << '\n';
-        std::cout << "Ngay mua: " << od->GetNgay() << '\n';
-        std::cout << "Tong tien: " << od->TinhTongTien() << " VND\n";
+        std::string maHoaDon = "HD-" + od->GetMa();
+        Invoice hoaDon(maHoaDon, od, 0.1);
+        hoaDon.InHoaDon(std::cout);
     }
-    else
+    catch (const LoiTonKho& e)
     {
-        std::cout << "Mua hang that bai!\n";
+        std::cout << "[LOI TON KHO] " << e.what() << '\n';
+        std::cout << "Don hang bi huy, so luong ton kho khong thay doi.\n";
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << "[LOI] " << e.what() << '\n';
     }
 }
-catch (const std::exception& e)
+
+void Customer::MenuTimKiem(const OnlineStore& store) const
 {
-    std::cerr << e.what() << '\n';
-}
-}
-
-
-void Customer::ThemVaoDsMua(Product* sp,std::vector<std::pair<std::string, int>>& dsMua,std::string ma,int soluong)
-{
-    if (soluong <= 0 || soluong > sp->GetSoLuong())
-    {
-        std::cout << "So luong mua khong hop le!\n";
-        return;
-    }
-
-    for (auto& tmp : dsMua)
-    {
-        if (tmp.first == ma)
-        {
-            if (soluong > sp->GetSoLuong() - tmp.second)
-            {
-                std::cout << "Vuot qua so luong ton kho!\n";
-                return;
-            }
-
-            tmp.second += soluong;
-
-            std::cout << "DA THEM VAO DANH SACH MUA\n";
-            return;
-        }
-    }
-
-    dsMua.push_back({ma, soluong});
-
-    std::cout << "DA THEM VAO DANH SACH MUA\n";
-}
-
-
-void Customer::MenuMuaHang(OnlineStore& store)
-{
-    std::vector<std::pair<std::string, int>> dsMua;
-    std::string ma;
-    int soluong;
-
     while (true)
     {
-        std::cout << "\n================ MUA HANG ================\n";
-        std::cout << std::left
-                  << std::setw(10) << "Ma SP"
-                  << std::setw(25) << "Ten san pham"
-                  << std::setw(15) << "Gia"
-                  << "Ton kho\n";
-
-        for (const auto& sp : store.GetDanhSachSP())
-        {
-            std::cout << std::left
-                      << std::setw(10) << sp->GetMaSP()
-                      << std::setw(25) << sp->GetTenSP()
-                      << std::setw(15) << sp->GetGiaCuoi();
-
-            if (sp->GetSoLuong() == 0)
-                std::cout << "HET HANG\n";
-            else
-                std::cout << sp->GetSoLuong() << '\n';
-        }
-
-    std::cout << "\n Nhap ma san pham de mua (\"-\" de ket thuc): ";
-    std::cin >> ma;
-    XoaManHinh();
-    if (ma == "-")
-        break;
-    else 
-    {
-        Product* sp = store.TimSanPhamTheoMa(ma);
-        
-        if (sp == nullptr)
-        {
-            std::cout << "Khong tim thay ma san pham\n";
-            continue;
-        }
-        else if(sp->GetSoLuong() == 0)
-        {
-            std::cout << "San pham da het hang !!\n";
-            continue;
-        }
-        else 
-        {
-            if(MenuThongTinChiTiet(sp,soluong))
-            {
-                ThemVaoDsMua(sp,dsMua,ma,soluong);
-            }
-            else 
-            continue;
-        }
-    }
-    }
-
-    MenuXacNhanDonHang(store,dsMua);
-}   
-
-void Customer::MenuTimKiem(const OnlineStore& store)
-{
-    std::string ma;
-    int chon;
-
-    while (true)
-    {
-        std::cout << "\n================TIM KIEM SAN PHAM================\n";
-        std::cout << "Nhap ma san pham (0 de quay lai): ";
-
-        if (!(std::cin >> ma))
-            return;
+        std::cout << "\n========== TIM KIEM SAN PHAM ==========\n";
+        std::string maSP = NhapChuoi("Nhap ma san pham (0 de quay lai): ");
         XoaManHinh();
 
-        if (ma == "0")
+        if (maSP == "0")
+        {
             return;
+        }
 
-        Product* sp = store.TimSanPhamTheoMa(ma);
-
+        Product* sp = store.TimSanPhamTheoMa(maSP);
         if (sp == nullptr)
         {
             std::cout << "Khong tim thay san pham!\n";
             continue;
         }
 
-        std::cout << "\nDa tim thay san pham!\n";
-        std::cout << "======= THONG TIN CHI TIET =======\n";
-
+        std::cout << "\n======= THONG TIN CHI TIET =======\n";
         sp->XuatThongTin(std::cout);
-
-        std::cout << "\n----------------------------------------\n";
-        std::cout << "1. Tim kiem san pham khac\n";
-        std::cout << "0. Quay lai menu khach hang\n";
-        std::cout << "Nhap lua chon: ";
-
-        chon = NhapLuaChon();
-
-        if (chon == 0)
-            return;
+        std::cout << '\n';
     }
 }
 
-bool Customer::XemLichSuMuaHang(const OnlineStore& store,std::ostream& out) const
+void Customer::Menu(OnlineStore& store)
 {
-    return store.XemLichSuMuaHang(ma,out);
-}
-
-void Customer::Menu(OnlineStore& store) 
-{
-    int chon;
-    do
+    int chon = -1;
+    while (chon != 0)
     {
-        std::cout << "\n===== MENU KHACH HANG =====\n";
+        std::cout << "\n===== MENU KHACH HANG (" << ma << " - " << ten << ") =====\n";
         std::cout << "1. Mua hang\n";
         std::cout << "2. Tim kiem san pham\n";
         std::cout << "3. Xem lich su mua hang\n";
@@ -269,64 +311,19 @@ void Customer::Menu(OnlineStore& store)
 
             case 3:
                 std::cout << "\n===== LICH SU MUA HANG =====\n";
-                if (!XemLichSuMuaHang(store,std::cout))
+                if (!store.XemLichSuMuaHang(ma, std::cout))
+                {
                     std::cout << "Ban chua co don hang nao!\n";
+                }
                 break;
 
             case 0:
                 std::cout << "Dang xuat thanh cong!\n";
-                std::cin.get();
                 return;
 
             default:
                 std::cout << "Lua chon khong hop le!\n";
-
-    } 
-}while (chon != 0);
-}
-
-std::string Customer::GetRole() const
-{
-    return "Customer";
-}
-
-std::string Customer::GetSDT() const
-{
-    return sdt;
-}
-
-std::string Customer::GetDiaChi() const
-{
-    return diachi;
-}
-
-void Customer::SetSDT(const std::string& sdt)
-{
-    if (sdt.size() != 10)
-        throw LoiDuLieu("So dien thoai khong hop le");
-    this->sdt = sdt;
-}
-
-void Customer::SetDiaChi(const std::string& diachi)
-{
-    this->diachi = diachi;
-}
-
-Order* Customer::MuaNgay(OnlineStore& store, const std::vector<std::pair<std::string, int>>& dsMua, const Date& homnay)
-{
-    return store.TaoDonHang(ma, dsMua, homnay);
-}
-
-bool Customer::KiemTraSDT() const
-{
-    if (sdt.size() != 10 || sdt[0] != '0')
-        return false;
-
-    for (char c : sdt)
-    {
-        if (c < '0' || c > '9')
-            return false;
+                break;
+        }
     }
-
-    return true;
 }

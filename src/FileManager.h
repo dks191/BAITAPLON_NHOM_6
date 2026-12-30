@@ -1,32 +1,22 @@
 #pragma once
 
-#include <string>
-#include <fstream>
-#include <vector>
 #include <memory>
-#include <map>
-#include <sstream>
-#include "product.h"
-#include "clothes.h"
-#include "accessory.h"
-#include "shoes.h"
-#include "NgoaiLe.h"
+#include <string>
+#include <vector>
 #include "Customer.h"
 #include "Order.h"
-#include "NhapHang.h"
+#include "product.h"
 
-// Đọc/ghi CSV; không ghi địa chỉ con trỏ vào file.
-class FileManager {
+// Lop chi dam nhan viec doc va ghi file CSV (nguyen ly SRP)
+class FileManager
+{
 public:
-    bool LuuSanPham(const std::vector<std::unique_ptr<Product>>& ds, const std::string& tenfile) const;//done
-    std::vector<std::unique_ptr<Product>> DocSanPham(const std::string& tenfile) const;//done
-
-    bool LuuNhapHang(const std::vector<NhapHang>& ds, const std::string& tenfile) const;//done
-    std::vector<NhapHang> DocNhapHang(const std::string& tenfile) const;//done
+    bool LuuSanPham(const std::vector<std::unique_ptr<Product>>& ds, const std::string& tenfile) const;
+    std::vector<std::unique_ptr<Product>> DocSanPham(const std::string& tenfile) const;
 
     bool LuuKhachHang(const std::vector<Customer>& ds, const std::string& tenfile) const;
-    std::vector<Customer> DocKhachHang(const std::string& tenfile) const;//done
+    std::vector<Customer> DocKhachHang(const std::string& tenfile) const;
 
-    bool LuuDonHang(const std::vector<Order>& ds, const std::string& tepDonHang, const std::string& tepChiTiet) const;//done
-    std::vector<Order> DocDonHang(const std::string& tepDonHang, const std::string& tepChiTiet) const;//done
+    bool LuuDonHang(const std::vector<Order>& ds, const std::string& tepDonHang, const std::string& tepChiTiet) const;
+    std::vector<Order> DocDonHang(const std::string& tepDonHang, const std::string& tepChiTiet) const;
 };

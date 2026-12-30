@@ -1,0 +1,26 @@
+{
+	"folders": [
+		{
+			"path": "../../../.."
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"debug.openDebug": "neverOpen",
+		"terminal.integrated.defaultProfile.windows": "Command Prompt",
+		"terminal.integrated.fontFamily": "'Fira Code'",
+		"background.fullscreen": {
+			"images": [
+				"D:\\download\\1400251.png"
+			],
+			"opacity": 0.1,
+			"size": "cover",
+			"position": "center",
+			"styles": [],
+			"interval": 2,
+			"random": false
+		}
+	}
+}

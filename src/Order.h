@@ -1,13 +1,13 @@
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <vector>
-#include <iosfwd>
-#include "OrderItem.h"
 #include "Date.h"
+#include "OrderItem.h"
 
-// Moi don hang co mot ma khach hang va it nhat mot chi tiet.
-class Order {
+class Order
+{
 private:
     std::string ma;
     std::string maKH;
@@ -15,17 +15,13 @@ private:
     Date ngay;
 
 public:
-    Order(
-    const std::string& ma,
-    const std::string& maKH,
-    const std::vector<OrderItem>& dsChiTiet,
-    const Date& ngay
-);
+    Order(const std::string& ma, const std::string& maKH, const std::vector<OrderItem>& dsChiTiet, const Date& ngay);
+
     std::string GetMa() const;
     std::string GetMaKH() const;
     const std::vector<OrderItem>& GetDanhSachChiTiet() const;
     Date GetNgay() const;
     double TinhTongTien() const;
-    friend std::ostream& operator<<(std::ostream& o, const Order& od);
-};
 
+    friend std::ostream& operator<<(std::ostream& out, const Order& od);
+};

@@ -18,6 +18,7 @@
                 "-std=c++17",
                 "-g",
                 "-Wall",
+                "-Wextra",
                 "src/*.cpp",
                 "-o",
                 "bin/main.exe"

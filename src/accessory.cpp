@@ -1,32 +1,49 @@
 #include "accessory.h"
-#include <iostream>
-#include <limits>
+#include "NgoaiLe.h"
 
 Accessory::Accessory() : Product() {}
-Accessory::Accessory(const std::string& maSP,const std::string& tenSP, const std::string& ThuongHieu,
-                    const std::string& mauSac, const std::string& ChatLieu, double gia,
-                    int soLuong, const std::string& loaiphukien)
-                    : Product(maSP,tenSP,ThuongHieu,mauSac,ChatLieu,gia,soLuong),
-                    loaiphukien(loaiphukien){}
-Accessory::~Accessory()  {}
 
-std::string Accessory::GetLoaiPhuKien() const {return loaiphukien; }
-
-void Accessory::SetLoaiPhuKien(const std::string& loaiphukien){
-    this->loaiphukien=loaiphukien;
+Accessory::Accessory(const std::string& maSP, const std::string& tenSP, const std::string& ThuongHieu, const std::string& mauSac,
+                     const std::string& ChatLieu, double gia, int soLuong, const std::string& loaiphukien)
+    : Product(maSP, tenSP, ThuongHieu, mauSac, ChatLieu, gia, soLuong)
+{
+    if (loaiphukien.empty())
+    {
+        throw LoiDuLieu("Loai phu kien khong duoc rong!");
+    }
+    this->loaiphukien = loaiphukien;
 }
 
-std::string Accessory::GetTheLoai() const {return "Phu Kien";}
-
-void Accessory::XuatThongTin(std::ostream& o) const {
-    Product::XuatThongTin(o);
-    o << "\nLoai phu kien: " << loaiphukien;
+std::string Accessory::GetLoaiPhuKien() const
+{
+    return loaiphukien;
 }
 
-void Accessory::NhapThongTin(std::istream& i) {
-    Product::NhapThongTin(i);
-    std::cout << "Nhap loai phu kien: ";
-    std::getline(i>>std::ws,loaiphukien);
+void Accessory::SetLoaiPhuKien(const std::string& loaiMoi)
+{
+    if (loaiMoi.empty())
+    {
+        throw LoiDuLieu("Loai phu kien khong duoc rong!");
+    }
+    loaiphukien = loaiMoi;
 }
 
-double Accessory::GetGiaCuoi() const {return Product::GetGiaCuoi();}
+std::string Accessory::GetTheLoai() const
+{
+    return "Phu Kien";
+}
+
+void Accessory::XuatThongTin(std::ostream& out) const
+{
+    Product::XuatThongTin(out);
+    out << "\nLoai PK    : " << loaiphukien;
+}
+
+void Accessory::NhapThongTin(std::istream& in)
+{
+    Product::NhapThongTin(in);
+
+    std::cout << "Loai phu kien: ";
+    in >> std::ws;
+    std::getline(in, loaiphukien);
+}

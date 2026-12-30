@@ -1,26 +1,23 @@
 #include "Manager.h"
-#include "OnlineStore.h"
 #include "Customer.h"
 #include "Date.h"
-#include "product.h"
-#include <iostream>
-#include <iomanip>
 #include "NhapLieu.h"
+#include "OnlineStore.h"
+#include "product.h"
+#include <iomanip>
+#include <iostream>
 
-Manager::Manager() = default;
+Manager::Manager() : User("QL01", "Quan ly") {}
 
 std::string Manager::GetRole() const
 {
     return "Manager";
 }
 
-// ================= MENU QUAN LY =================
-
 void Manager::Menu(OnlineStore& store)
 {
-    int chon;
-
-    do
+    int chon = -1;
+    while (chon != 0)
     {
         std::cout << "\n========== MENU QUAN LY ==========\n";
         std::cout << "1. Quan ly san pham\n";
@@ -44,7 +41,8 @@ void Manager::Menu(OnlineStore& store)
                 break;
 
             case 3:
-                MenuDonHang(store);
+                std::cout << "\n========== DANH SACH DON HANG ==========\n";
+                store.XemDanhSachDonHang(std::cout);
                 break;
 
             case 4:
@@ -60,22 +58,82 @@ void Manager::Menu(OnlineStore& store)
 
             default:
                 std::cout << "Lua chon khong hop le!\n";
+                break;
         }
     }
-    while (chon != 0);
 }
 
-// ================= QUAN LY KHACH HANG =================
+void Manager::MenuSanPham(OnlineStore& store)
+{
+    int chon = -1;
+    while (chon != 0)
+    {
+        std::cout << "\n========== QUAN LY SAN PHAM ==========\n";
+        std::cout << "1. Xem danh sach san pham\n";
+        std::cout << "2. Them san pham\n";
+        std::cout << "3. Sua san pham\n";
+        std::cout << "4. Xoa san pham\n";
+        std::cout << "5. Tim kiem san pham\n";
+        std::cout << "0. Quay lai\n";
+        std::cout << "======================================\n";
+        std::cout << "Nhap lua chon: ";
+        chon = NhapLuaChon();
+
+        switch (chon)
+        {
+            case 1:
+                store.InDanhSachSP(std::cout);
+                break;
+
+            case 2:
+                store.ThemSanPham();
+                break;
+
+            case 3:
+                store.SuaSanPham();
+                break;
+
+            case 4:
+                store.XoaSanPham();
+                break;
+
+            case 5:
+            {
+                std::string maSP = NhapChuoi("Nhap ma san pham: ");
+                XoaManHinh();
+
+                Product* sp = store.TimSanPhamTheoMa(maSP);
+                if (sp == nullptr)
+                {
+                    std::cout << "Khong tim thay san pham!\n";
+                }
+                else
+                {
+                    sp->XuatThongTin(std::cout);
+                    std::cout << '\n';
+                }
+                break;
+            }
+
+            case 0:
+                return;
+
+            default:
+                std::cout << "Lua chon khong hop le!\n";
+                break;
+        }
+    }
+}
 
 void Manager::MenuKhachHang(OnlineStore& store)
 {
-    int chon;
-
-    do
+    int chon = -1;
+    while (chon != 0)
     {
         std::cout << "\n========== QUAN LY KHACH HANG ==========\n";
         std::cout << "1. Them khach hang\n";
         std::cout << "2. Tra cuu khach hang\n";
+        std::cout << "3. Xem lich su mua hang cua KH\n";
         std::cout << "0. Quay lai\n";
         std::cout << "========================================\n";
         std::cout << "Nhap lua chon: ";
@@ -85,112 +143,114 @@ void Manager::MenuKhachHang(OnlineStore& store)
         {
             case 1:
             {
-                std::string maKH, ten, sdt, diachi;
-
-                std::cout << "Nhap ma khach hang: ";
-                std::cin >> maKH;
-
+                std::string maKH = NhapChuoi("Ma khach hang: ");
                 if (store.TimKhachHang(maKH) != nullptr)
                 {
                     std::cout << "Ma khach hang da ton tai!\n";
                     break;
                 }
-
-                std::cout << "Nhap ho ten: ";
-                std::getline(std::cin >> std::ws, ten);
-
-                std::cout << "Nhap so dien thoai: ";
-                std::cin >> sdt;
-
-                std::cout << "Nhap dia chi: ";
-                std::getline(std::cin >> std::ws, diachi);
+                std::string ten = NhapChuoi("Ho ten: ");
+                std::string sdt = NhapChuoi("So dien thoai (10 so): ");
+                std::string diachi = NhapChuoi("Dia chi: ");
+                if (!HopLeCSV(maKH) || !HopLeCSV(ten) || !HopLeCSV(diachi))
+                {
+                    std::cout << "Thong tin khong duoc rong va khong chua dau ','!\n";
+                    break;
+                }
 
                 try
                 {
-                    // Customer nem LoiDuLieu neu SDT khong hop le
                     Customer kh(maKH, ten, sdt, diachi);
-
                     if (store.ThemKhachHang(kh))
+                    {
                         std::cout << "Them khach hang thanh cong!\n";
+                    }
                     else
+                    {
                         std::cout << "Them khach hang that bai!\n";
+                    }
                 }
                 catch (const std::exception& e)
                 {
                     std::cout << "Them khach hang that bai: " << e.what() << '\n';
                 }
-
                 break;
             }
 
             case 2:
-                MenuTraCuuKhachHang(store);
+            {
+                std::string maKH = NhapChuoi("Nhap ma khach hang: ");
+                if (!store.XemThongTinKhachHang(maKH, std::cout))
+                {
+                    std::cout << "Khong tim thay khach hang!\n";
+                }
                 break;
+            }
+
+            case 3:
+            {
+                std::string maKH = NhapChuoi("Nhap ma khach hang: ");
+                if (store.TimKhachHang(maKH) == nullptr)
+                {
+                    std::cout << "Khong tim thay khach hang!\n";
+                    break;
+                }
+                std::cout << "\n===== LICH SU MUA HANG =====\n";
+                if (!store.XemLichSuMuaHang(maKH, std::cout))
+                {
+                    std::cout << "Khach hang chua co don hang nao!\n";
+                }
+                break;
+            }
 
             case 0:
                 return;
 
             default:
                 std::cout << "Lua chon khong hop le!\n";
+                break;
         }
     }
-    while (chon != 0);
 }
-
-// ================= NHAP THEM HANG =================
 
 void Manager::MenuNhapHang(OnlineStore& store)
 {
-    std::string maSP;
-    int soluong;
+    store.InDanhSachSP(std::cout);
 
-    std::cout << "\n========== NHAP THEM HANG ==========\n";
-
-    HienThiDanhSachSP(store);
-
-    std::cout << "\nNhap ma san pham (0 de quay lai): ";
-    std::cin >> maSP;
+    std::string maSP = NhapChuoi("\nNhap ma san pham can nhap them (0 de quay lai): ");
     XoaManHinh();
 
     if (maSP == "0")
+    {
         return;
+    }
 
     Product* sp = store.TimSanPhamTheoMa(maSP);
-
     if (sp == nullptr)
     {
         std::cout << "San pham khong ton tai!\n";
         return;
     }
 
-    std::cout << "\n========== THONG TIN SAN PHAM ==========\n";
-    std::cout << "Ma san pham: " << sp->GetMaSP() << '\n';
-    std::cout << "Ten san pham: " << sp->GetTenSP() << '\n';
+    std::cout << "San pham: " << sp->GetTenSP() << '\n';
     std::cout << "Ton kho hien tai: " << sp->GetSoLuong() << '\n';
-    std::cout << "Ngay nhap: " << store.GetNgayHienTai() << '\n';
+    std::cout << "Nhap so luong nhap them: ";
+    int soLuong = NhapSoNguyen();
 
-    std::cout << "Nhap so luong nhap: ";
-    soluong = NhapSoNguyen();
-
-    if (store.NhapThemHang(maSP, soluong, store.GetNgayHienTai()))
+    if (store.NhapThemHang(maSP, soLuong))
     {
-        std::cout << "Nhap hang thanh cong!\n";
-        std::cout << "Ton kho sau khi nhap: "
-                  << sp->GetSoLuong() << '\n';
+        std::cout << "Nhap hang thanh cong! Ton kho moi: " << sp->GetSoLuong() << '\n';
     }
     else
     {
-        std::cout << "Nhap hang that bai!\n";
+        std::cout << "So luong nhap phai lon hon 0!\n";
     }
 }
 
-// ================= THONG KE VA BAO CAO =================
-
 void Manager::MenuThongKe(OnlineStore& store)
 {
-    int chon;
-
-    do
+    int chon = -1;
+    while (chon != 0)
     {
         std::cout << "\n========== THONG KE VA BAO CAO ==========\n";
         std::cout << "1. Doanh thu theo khoang thoi gian\n";
@@ -206,140 +266,106 @@ void Manager::MenuThongKe(OnlineStore& store)
 
         switch (chon)
         {
-            // Doanh thu theo khoang thoi gian
             case 1:
             {
-                Date tuNgay, denNgay;
-
-                std::cout << "Nhap tu ngay (dd/mm/yyyy): ";
-                std::cin >> tuNgay;
-
-                std::cout << "Nhap den ngay (dd/mm/yyyy): ";
-                std::cin >> denNgay;
-
+                Date tuNgay = NhapNgay("Tu ngay (dd/mm/yyyy): ");
+                Date denNgay = NhapNgay("Den ngay (dd/mm/yyyy): ");
                 if (denNgay < tuNgay)
                 {
                     std::cout << "Khoang thoi gian khong hop le!\n";
                     break;
                 }
-
-                double doanhthu = store.DoanhThuTheoKhoangThoiGian(
-                    tuNgay, denNgay
-                );
-
-                std::cout << "\n========== DOANH THU ==========\n";
-                std::cout << "Tu ngay: " << tuNgay << '\n';
-                std::cout << "Den ngay: " << denNgay << '\n';
-                std::cout << "Tong doanh thu: "
-                          << doanhthu << " VND\n";
-
+                double doanhThu = store.DoanhThuTheoKhoangThoiGian(tuNgay, denNgay);
+                std::cout << "\nDoanh thu (" << tuNgay << " -> " << denNgay << "): "
+                          << doanhThu << " VND\n";
                 break;
             }
 
-            // Top san pham ban chay
             case 2:
             {
-                int n;
-
                 std::cout << "Nhap so luong san pham top: ";
-                n = NhapSoNguyen();
+                int n = NhapSoNguyen();
 
-                auto ds = store.TopBanChay(n);
-
-                if (ds.empty())
+                std::vector<std::pair<std::string, int>> dsTop = store.TopBanChay(n);
+                if (dsTop.empty())
                 {
                     std::cout << "Khong co du lieu!\n";
                     break;
                 }
 
                 std::cout << "\n========== TOP BAN CHAY ==========\n";
-
                 std::cout << std::left
-                          << std::setw(8) << "STT"
+                          << std::setw(6)  << "STT"
                           << std::setw(10) << "Ma SP"
                           << std::setw(25) << "Ten san pham"
-                          << "So luong ban\n";
+                          << "Da ban\n";
 
                 int stt = 1;
-
-                for (const auto& tmp : ds)
+                for (const auto& item : dsTop)
                 {
-                    Product* sp = store.TimSanPhamTheoMa(tmp.first);
+                    std::string maSP = item.first;
+                    int soLuongBan = item.second;
+                    Product* sp = store.TimSanPhamTheoMa(maSP);
+
+                    std::string tenSP = "Da xoa";
+                    if (sp != nullptr)
+                    {
+                        tenSP = sp->GetTenSP();
+                    }
 
                     std::cout << std::left
-                              << std::setw(8) << stt++
-                              << std::setw(10) << tmp.first;
-
-                    if (sp != nullptr)
-                        std::cout << std::setw(25) << sp->GetTenSP();
-                    else
-                        std::cout << std::setw(25) << "San pham da xoa";
-
-                    std::cout << tmp.second << '\n';
+                              << std::setw(6)  << stt
+                              << std::setw(10) << maSP
+                              << std::setw(25) << tenSP
+                              << soLuongBan << '\n';
+                    stt++;
                 }
-
                 break;
             }
 
-            // San pham sap het hang
             case 3:
             {
-                int nguong;
-
                 std::cout << "Nhap nguong sap het hang: ";
-                nguong = NhapSoNguyen();
+                int nguong = NhapSoNguyen();
 
-                auto ds = store.SapHetHang(nguong);
-
+                std::vector<Product*> ds = store.SapHetHang(nguong);
                 if (ds.empty())
                 {
                     std::cout << "Khong co san pham sap het hang!\n";
                     break;
                 }
-
-                std::cout << "\n===== SAN PHAM SAP HET HANG =====\n";
-
-                for (const auto& sp : ds)
+                for (const Product* sp : ds)
                 {
                     sp->XuatThongTin(std::cout);
-                    std::cout << '\n';
+                    std::cout << "\n\n";
                 }
-
                 break;
             }
 
-            // San pham het hang
             case 4:
             {
-                auto ds = store.SanPhamHetHang();
-
+                std::vector<Product*> ds = store.SanPhamHetHang();
                 if (ds.empty())
                 {
                     std::cout << "Khong co san pham het hang!\n";
                     break;
                 }
-
-                std::cout << "\n===== SAN PHAM HET HANG =====\n";
-
-                for (const auto& sp : ds)
+                for (const Product* sp : ds)
                 {
                     sp->XuatThongTin(std::cout);
-                    std::cout << '\n';
+                    std::cout << "\n\n";
                 }
-
                 break;
             }
 
-            // Sap xep gia tang dan
             case 5:
                 store.SapXepTheoGia(true);
-                HienThiDanhSachSP(store);
+                store.InDanhSachSP(std::cout);
                 break;
 
-            // Sap xep gia giam dan
             case 6:
                 store.SapXepTheoGia(false);
-                HienThiDanhSachSP(store);
+                store.InDanhSachSP(std::cout);
                 break;
 
             case 0:
@@ -347,7 +373,7 @@ void Manager::MenuThongKe(OnlineStore& store)
 
             default:
                 std::cout << "Lua chon khong hop le!\n";
+                break;
         }
     }
-    while (chon != 0);
 }

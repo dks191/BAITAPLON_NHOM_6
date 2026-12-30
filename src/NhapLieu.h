@@ -1,8 +1,10 @@
 #pragma once
 
+#include <cstdlib>
 #include <iostream>
 #include <limits>
-#include <cstdlib>
+#include <string>
+#include "Date.h"
 
 // Xoa man hinh console
 inline void XoaManHinh()
@@ -15,42 +17,103 @@ inline void XoaManHinh()
 #endif
 }
 
-// Doc mot so nguyen tu ban phim.
-// Nhap sai (chu, ky tu dac biet...) thi bao loi va cho nhap lai, tranh lap vo han.
-// Neu het du lieu vao (EOF) thi tra ve 0 de cac menu tu thoat.
+// Xoa phan ky tu con thua trong bo dem nhap (den het dong)
+inline void XoaBoDem(std::istream& in = std::cin)
+{
+    in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+// Nhap mot so nguyen an toan (nhap sai thi bat nhap lai)
 inline int NhapSoNguyen(std::istream& in = std::cin)
 {
-    int x;
-    while (!(in >> x))
+    int giaTri = 0;
+    while (true)
     {
+        if (in >> giaTri)
+        {
+            XoaBoDem(in);
+            return giaTri;
+        }
         if (in.eof())
+        {
             return 0;
+        }
         in.clear();
-        in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        XoaBoDem(in);
         std::cout << "Khong hop le, vui long nhap so nguyen: ";
     }
-    return x;
 }
 
-// Doc lua chon cua menu, sau do xoa man hinh de chi hien phan tiep theo.
+// Nhap lua chon menu roi xoa man hinh
 inline int NhapLuaChon(std::istream& in = std::cin)
 {
-    int x = NhapSoNguyen(in);
+    int chon = NhapSoNguyen(in);
     XoaManHinh();
-    return x;
+    return chon;
 }
 
-// Doc mot so thuc tu ban phim (dung cho gia tien).
+// Nhap mot so thuc an toan (dung cho gia tien)
 inline double NhapSoThuc(std::istream& in = std::cin)
 {
-    double x;
-    while (!(in >> x))
+    double giaTri = 0;
+    while (true)
     {
+        if (in >> giaTri)
+        {
+            XoaBoDem(in);
+            return giaTri;
+        }
         if (in.eof())
+        {
             return 0;
+        }
         in.clear();
-        in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        XoaBoDem(in);
         std::cout << "Khong hop le, vui long nhap so: ";
     }
-    return x;
+}
+
+// Nhap mot dong chu (co the chua dau cach)
+inline std::string NhapChuoi(const std::string& thongBao)
+{
+    std::string ketQua;
+    std::cout << thongBao;
+    std::cin >> std::ws;
+    std::getline(std::cin, ketQua);
+    return ketQua;
+}
+
+// Nhap ngay theo dinh dang dd/mm/yyyy (nhap sai thi bat nhap lai)
+inline Date NhapNgay(const std::string& thongBao)
+{
+    while (true)
+    {
+        std::string chuoi = NhapChuoi(thongBao);
+        if (std::cin.eof())
+        {
+            return Date();
+        }
+        try
+        {
+            return Date(chuoi);
+        }
+        catch (const std::exception& e)
+        {
+            std::cout << e.what() << " Vui long nhap lai.\n";
+        }
+    }
+}
+
+// Kiem tra chuoi co luu vao file CSV duoc khong (khong rong, khong chua dau ',')
+inline bool HopLeCSV(const std::string& s)
+{
+    if (s.empty())
+    {
+        return false;
+    }
+    if (s.find(',') != std::string::npos)
+    {
+        return false;
+    }
+    return true;
 }

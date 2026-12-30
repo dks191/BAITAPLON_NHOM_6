@@ -1,342 +1,314 @@
 #include "FileManager.h"
+#include "NgoaiLe.h"
+#include "accessory.h"
+#include "clothes.h"
+#include "shoes.h"
+#include <fstream>
 #include <iomanip>
-//Luu San Pham vao
+#include <map>
+#include <sstream>
+
+// Ham phu: xoa ky tu '\r' o cuoi dong neu file luu kieu Windows (CRLF)
+static void XoaKyTuXuongDongWindows(std::string& dong)
+{
+    if (!dong.empty() && dong.back() == '\r')
+    {
+        dong.pop_back();
+    }
+}
+
 bool FileManager::LuuSanPham(const std::vector<std::unique_ptr<Product>>& ds, const std::string& tenfile) const
 {
-    std::fstream fileout(tenfile,std::ios::out);
-    if (!fileout.is_open())
-        throw LoiFile("Khong mo duoc file !!");
-    else
+    std::ofstream out(tenfile);
+    if (!out.is_open())
     {
-        fileout << std::fixed << std::setprecision(0);
-        fileout << "loai,maSP,tenSP,ThuongHieu,mauSac,chatlieu,gia,soLuong,kieudang,gioitinh,sizegiay,loaigiay,loaiphukien\n";
-        for( auto &sp : ds)
+        throw LoiFile("Khong mo duoc file: " + tenfile);
+    }
+
+    out << std::fixed << std::setprecision(0);
+    out << "loai,maSP,tenSP,ThuongHieu,mauSac,chatlieu,gia,soLuong,kieudang,gioitinh,sizegiay,loaigiay,loaiphukien\n";
+
+    for (const auto& sp : ds)
+    {
+        const Clothes* cl = dynamic_cast<const Clothes*>(sp.get());
+        const Shoes* sh = dynamic_cast<const Shoes*>(sp.get());
+        const Accessory* acc = dynamic_cast<const Accessory*>(sp.get());
+
+        // Xac dinh ten loai de ghi vao cot dau tien
+        std::string tenLoai;
+        if (cl != nullptr)
         {
-            const Clothes* cl = dynamic_cast<const Clothes*>(sp.get());
-            const Shoes* sh = dynamic_cast<const Shoes*>(sp.get());
-            const Accessory* acc = dynamic_cast<const Accessory*>(sp.get());
-            // thuoc tinh chung (ten loai phai khop voi DocSanPham)
-            fileout << (cl != nullptr ? "Clothes" : (sh != nullptr ? "Shoes" : "Accessory")) << "," 
-                    << sp->GetMaSP() << ","
-                    << sp->GetTenSP() << ","
-                    << sp->GetThuongHieu() << ","
-                    << sp->GetMauSac() << ","
-                    << sp->GetChatLieu() << ","
-                    << sp->GetGia() << ","
-                    << sp->GetSoLuong() << ",";
-                
-            // thuoc tinh rieng
-            if (cl != nullptr)
-            {
-                fileout << cl->GetKieuDang() << ","
-                        << cl->GetGioiTinh() <<","
-                        << "-,-,-";
-            }
+            tenLoai = "Clothes";
+        }
+        else if (sh != nullptr)
+        {
+            tenLoai = "Shoes";
+        }
+        else
+        {
+            tenLoai = "Accessory";
+        }
 
-            else if( sh != nullptr)
-            {
-                fileout << "-,-,"
-                        << sh->GetSizeGiay() << ","
-                        << sh->GetLoaiGiay() << ",-";
-            }
+        // Ghi cac thuoc tinh chung
+        out << tenLoai << ","
+            << sp->GetMaSP() << ","
+            << sp->GetTenSP() << ","
+            << sp->GetThuongHieu() << ","
+            << sp->GetMauSac() << ","
+            << sp->GetChatLieu() << ","
+            << sp->GetGia() << ","
+            << sp->GetSoLuong() << ",";
 
-            else 
-            {
-                fileout << "-,-,-,-,"
-                        << (acc != nullptr ? acc->GetLoaiPhuKien() : std::string("-"));
-            }
-            fileout << "\n";
+        // Ghi cac thuoc tinh rieng theo tung loai
+        if (cl != nullptr)
+        {
+            out << cl->GetKieuDang() << "," << cl->GetGioiTinh() << ",-,-,-\n";
+        }
+        else if (sh != nullptr)
+        {
+            out << "-,-," << sh->GetSizeGiay() << "," << sh->GetLoaiGiay() << ",-\n";
+        }
+        else if (acc != nullptr)
+        {
+            out << "-,-,-,-," << acc->GetLoaiPhuKien() << "\n";
+        }
+        else
+        {
+            out << "-,-,-,-,-\n";
         }
     }
-    return 1;
-}
-//Doc file san pham
-std::vector<std::unique_ptr<Product>> FileManager::DocSanPham(const std::string &tenfile) const
-{
-    std::vector<std::unique_ptr<Product>> dssp;
-    std::fstream filein(tenfile,std::ios::in);
-    if(filein.is_open())
+
+    if (!out)
     {
-        std::string dong, truong;
-        std::getline(filein,dong);
-        while(std::getline(filein,dong))
-        {
-            if (dong.empty() || dong == "\r")
-                continue;
-            std::vector<std::string> data;
-            std::stringstream ss(dong);
-            while (std::getline(ss,truong,','))
-            {
-                data.push_back(truong);
-            }
-
-            if (data.size() != 13)
-            {
-                throw LoiDuLieu("Sai so luong truong du lieu !!");
-            }
-
-            double gia = std::stod(data[6]);
-            int soluong = std::stoi(data[7]);
-            if (gia < 0 || soluong < 0)
-            {
-                throw LoiDuLieu("Gia hoac so luong khong hop le !!");
-            }
-
-            if (data[0] == "Clothes")
-            {
-                dssp.push_back(std::make_unique<Clothes>(
-                    data[1],data[2],data[3],data[4],data[5],gia,soluong,data[8],data[9])
-                );
-            }
-
-            else if(data[0] == "Shoes")
-            {
-                int sizegiay = std::stoi(data[10]);
-                if (sizegiay < 0)
-                    throw LoiDuLieu("Size giay khong hop le !!");
-                dssp.push_back(std::make_unique<Shoes>(
-                    data[1],data[2],data[3],data[4],data[5],gia,soluong,sizegiay,data[11])
-                );
-            }
-            else if(data[0] == "Accessory")
-            {
-                dssp.push_back(std::make_unique<Accessory>(
-                    data[1],data[2],data[3],data[4],data[5],gia,soluong,data[12])
-                );
-            }
-            else 
-                throw LoiDuLieu("Loai san pham khong hop le !!");
-        }
+        return false;
     }
-    else 
-        throw LoiFile("Khong mo duoc file !!");
-    return dssp;
+    return true;
 }
 
-// quan ly nhap hang
-
-bool FileManager::LuuNhapHang(const std::vector<NhapHang>& ds, const std::string& tenfile) const
+std::vector<std::unique_ptr<Product>> FileManager::DocSanPham(const std::string& tenfile) const
 {
-
-    std::fstream fileout(tenfile,std::ios::out);
-    if (!fileout.is_open())
-        throw LoiFile("Khong mo duoc file !!");
-    else 
+    std::ifstream in(tenfile);
+    if (!in.is_open())
     {
-        fileout << "ngay,maSP,soLuongNhap\n";
-        for (const auto &nh : ds)
-        {
-            fileout << nh.GetNgay() << "," << nh.GetMaSP() << "," << nh.GetSoLuongNhap();
-            fileout << "\n";
-        }
+        throw LoiFile("Khong mo duoc file: " + tenfile);
     }
-    return 1;
-}
 
-std::vector<NhapHang> FileManager::DocNhapHang(const std::string& tenfile) const
-{
-    std::vector<NhapHang> dsnh;
+    std::vector<std::unique_ptr<Product>> dsSanPham;
     std::string dong;
 
-    std::fstream filein(tenfile,std::ios::in);
+    // Bo qua dong tieu de dau tien
+    std::getline(in, dong);
 
-    if(!filein.is_open())
+    while (std::getline(in, dong))
     {
-        throw LoiFile("Khong mo duoc file !!");
-    }
-    else 
-    {
-        std::getline(filein,dong);
-        while (std::getline(filein,dong))
+        XoaKyTuXuongDongWindows(dong);
+        if (dong.empty())
         {
-            std::stringstream ss(dong);
-            if (dong.empty() || dong == "\r")
-                continue;
-            std::string ngay,ma,sl;
-            std::getline (ss,ngay,',');
-            std::getline(ss,ma,',');
-            std::getline(ss,sl);
-            
-
-            try 
-            {
-                Date n(ngay);
-                int soluong = std::stoi(sl);
-                if (soluong < 0 )
-                    throw LoiDuLieu("So luong khong hop le !!");
-                NhapHang nh{n,ma,soluong,nullptr};
-                dsnh.push_back(nh);
-            }
-            catch(const std::exception& e)
-            {
-                std::cerr << e.what();
-                throw;
-            }
-
-        }
-    }
-    return dsnh;
-}
-
-//quan ly don hang
-
-std::vector<Order> FileManager::DocDonHang(const std::string& tepDonHang, const std::string& tepChiTiet) const
-{
-    std::fstream filedh(tepDonHang,std::ios::in);
-    std::fstream filect(tepChiTiet,std::ios::in);
-    std::vector<Order> dsdh;
-    std::map<std::string,std::vector<OrderItem>> dsct;
-
-    if (filedh.is_open() && filect.is_open())
-    {
-
-        std::string madh, maKH,ngay,linedh,linect;
-        std::getline(filedh,linedh);
-        std::getline(filect,linect);
-
-        while(std::getline(filect,linect))
-        {
-            if (linect.empty() || linect == "\r")
-                continue;
-            std::stringstream ssct(linect);
-            std::string madh, masp, tensp, sl ,gia;
-            std::getline(ssct,madh,',');
-            std::getline(ssct,masp,',');
-            std::getline(ssct,tensp,',');
-            std::getline(ssct,sl,',');
-            std::getline(ssct,gia);
-            
-            try
-            {
-                int soluong = std::stoi(sl);
-                double price = std::stod(gia);
-
-                OrderItem item{masp,tensp,soluong,price};
-
-                dsct[madh].push_back(item);
-            }
-            catch(const std::exception& e)
-            {
-                std::cerr << e.what() << '\n';
-                throw;
-            }
-            
+            continue;
         }
 
-        while(std::getline(filedh,linedh))
+        // Tach cac cot theo dau phay
+        std::vector<std::string> cot;
+        std::stringstream ss(dong);
+        std::string truong;
+        while (std::getline(ss, truong, ','))
         {
-            if (linedh.empty() || linedh == "\r")
-                continue;
-            std::stringstream ssdh(linedh);
-            std::getline(ssdh,madh,',');
-            std::getline(ssdh,maKH,',');
-            std::getline(ssdh,ngay);
+            cot.push_back(truong);
+        }
 
-            if (dsct.find(madh) == dsct.end())
-                throw LoiDuLieu("Don hang khong co chi tiet");
+        if (cot.size() != 13)
+        {
+            throw LoiDuLieu("Sai so luong cot trong file: " + tenfile);
+        }
 
-            try
-            {
-                Date n(ngay);
-                Order od{madh,maKH,dsct.at(madh),n};
-                dsdh.push_back(od);
-            }
-            catch(const std::exception& e)
-            {
-                std::cerr << e.what() << '\n';
-                throw;
-            }
+        double gia = std::stod(cot[6]);
+        int soLuong = std::stoi(cot[7]);
+
+        if (cot[0] == "Clothes")
+        {
+            dsSanPham.push_back(std::make_unique<Clothes>(
+                cot[1], cot[2], cot[3], cot[4], cot[5], gia, soLuong, cot[8], cot[9]
+            ));
+        }
+        else if (cot[0] == "Shoes")
+        {
+            int sizeGiay = std::stoi(cot[10]);
+            dsSanPham.push_back(std::make_unique<Shoes>(
+                cot[1], cot[2], cot[3], cot[4], cot[5], gia, soLuong, sizeGiay, cot[11]
+            ));
+        }
+        else if (cot[0] == "Accessory")
+        {
+            dsSanPham.push_back(std::make_unique<Accessory>(
+                cot[1], cot[2], cot[3], cot[4], cot[5], gia, soLuong, cot[12]
+            ));
+        }
+        else
+        {
+            throw LoiDuLieu("Loai san pham khong hop le: " + cot[0]);
         }
     }
 
-    else
-        throw LoiFile("Khong mo duoc file !!");
-    
-    return dsdh;
-}
-
-bool FileManager::LuuDonHang(const std::vector<Order>& ds, const std::string& tepDonHang, const std::string& tepChiTiet) const
-{
-    std::fstream filedh(tepDonHang,std::ios::out);
-    std::fstream filect(tepChiTiet,std::ios::out);
-
-    if(filedh.is_open() && filect.is_open())
-    {
-        filect << std::fixed << std::setprecision(0);
-        filedh << "ma,maKH,ngay\n";
-        filect << "maDH,maSP,tenSP,soLuong,donGiaMua\n";
-
-        for (const auto & order : ds)
-        {
-            filedh << order.GetMa() << "," << order.GetMaKH() << "," << order.GetNgay();
-            filedh << "\n";
-            for (const auto & ct : order.GetDanhSachChiTiet())
-            {
-                filect << order.GetMa() << "," << ct.GetMaSP() << "," << ct.GetTenSP() << "," << ct.GetSoLuong() << "," << ct.GetDonGiaMua();
-                filect << "\n";
-            }
-        }
-    }
-    else
-        throw LoiFile("Khong mo duoc file !!");
-    
-    return 1;
-}
-
-//quan ly khach hang
-std::vector<Customer> FileManager::DocKhachHang(const std::string& tenfile) const
-{
-    std::vector<Customer> dskh;
-    std::fstream filekh(tenfile,std::ios::in);
-    std::string dong;
-
-    if(filekh.is_open())
-    {
-        std::getline(filekh,dong);
-        while(std::getline(filekh,dong))
-        {
-            if (dong.empty() || dong == "\r")
-                continue;
-            std::string ma,ten,sdt,diachi;
-            std::stringstream ss(dong);
-            std::getline(ss,ma,',');
-            std::getline(ss,ten,',');
-            std::getline(ss,sdt,',');
-            std::getline(ss,diachi);
-
-            try
-            {
-                Customer kh{ma,ten,sdt,diachi};
-                dskh.push_back(kh);
-            }
-            catch(const std::exception& e)
-            {
-                std::cerr << e.what() << '\n';
-                throw;
-            }
-            
-        }
-    }
-    else 
-        throw LoiFile("Khong mo duoc file !!");
-
-    return dskh;
+    return dsSanPham;
 }
 
 bool FileManager::LuuKhachHang(const std::vector<Customer>& ds, const std::string& tenfile) const
 {
-    std::fstream filekh(tenfile,std::ios::out);
-    if(filekh.is_open())
+    std::ofstream out(tenfile);
+    if (!out.is_open())
     {
-        filekh << "ma,ten,sdt,diachi\n";
-        for (const auto & kh : ds)
+        throw LoiFile("Khong mo duoc file: " + tenfile);
+    }
+
+    out << "ma,ten,sdt,diachi\n";
+    for (const Customer& kh : ds)
+    {
+        out << kh.GetMa() << ","
+            << kh.GetTen() << ","
+            << kh.GetSDT() << ","
+            << kh.GetDiaChi() << "\n";
+    }
+
+    if (!out)
+    {
+        return false;
+    }
+    return true;
+}
+
+std::vector<Customer> FileManager::DocKhachHang(const std::string& tenfile) const
+{
+    std::ifstream in(tenfile);
+    if (!in.is_open())
+    {
+        throw LoiFile("Khong mo duoc file: " + tenfile);
+    }
+
+    std::vector<Customer> dsKhachHang;
+    std::string dong;
+    std::getline(in, dong);
+
+    while (std::getline(in, dong))
+    {
+        XoaKyTuXuongDongWindows(dong);
+        if (dong.empty())
         {
-            filekh << kh.GetMa() << "," << kh.GetTen() << "," << kh.GetSDT() << "," << kh.GetDiaChi();
-            filekh << "\n";
+            continue;
+        }
+
+        std::string ma, ten, sdt, diachi;
+        std::stringstream ss(dong);
+        std::getline(ss, ma, ',');
+        std::getline(ss, ten, ',');
+        std::getline(ss, sdt, ',');
+        std::getline(ss, diachi);
+
+        Customer kh(ma, ten, sdt, diachi);
+        dsKhachHang.push_back(kh);
+    }
+
+    return dsKhachHang;
+}
+
+bool FileManager::LuuDonHang(const std::vector<Order>& ds, const std::string& tepDonHang, const std::string& tepChiTiet) const
+{
+    std::ofstream outDH(tepDonHang);
+    std::ofstream outCT(tepChiTiet);
+    if (!outDH.is_open() || !outCT.is_open())
+    {
+        throw LoiFile("Khong mo duoc file don hang!");
+    }
+
+    outCT << std::fixed << std::setprecision(0);
+    outDH << "ma,maKH,ngay\n";
+    outCT << "maDH,maSP,tenSP,soLuong,donGiaMua\n";
+
+    for (const Order& dh : ds)
+    {
+        outDH << dh.GetMa() << ","
+              << dh.GetMaKH() << ","
+              << dh.GetNgay() << "\n";
+
+        for (const OrderItem& ct : dh.GetDanhSachChiTiet())
+        {
+            outCT << dh.GetMa() << ","
+                  << ct.GetMaSP() << ","
+                  << ct.GetTenSP() << ","
+                  << ct.GetSoLuong() << ","
+                  << ct.GetDonGiaMua() << "\n";
         }
     }
-    else 
-        throw LoiFile("Khong mo duoc file !!");
-    
-    return 1;
+
+    if (!outDH || !outCT)
+    {
+        return false;
+    }
+    return true;
+}
+
+std::vector<Order> FileManager::DocDonHang(const std::string& tepDonHang, const std::string& tepChiTiet) const
+{
+    std::ifstream inDH(tepDonHang);
+    std::ifstream inCT(tepChiTiet);
+    if (!inDH.is_open() || !inCT.is_open())
+    {
+        throw LoiFile("Khong mo duoc file don hang!");
+    }
+
+    // Buoc 1: Doc chi tiet don hang va gom theo ma don hang
+    std::map<std::string, std::vector<OrderItem>> dsChiTietTheoMa;
+    std::string dong;
+    std::getline(inCT, dong);
+
+    while (std::getline(inCT, dong))
+    {
+        XoaKyTuXuongDongWindows(dong);
+        if (dong.empty())
+        {
+            continue;
+        }
+
+        std::string maDH, maSP, tenSP, strSL, strGia;
+        std::stringstream ss(dong);
+        std::getline(ss, maDH, ',');
+        std::getline(ss, maSP, ',');
+        std::getline(ss, tenSP, ',');
+        std::getline(ss, strSL, ',');
+        std::getline(ss, strGia);
+
+        int soLuong = std::stoi(strSL);
+        double donGia = std::stod(strGia);
+        OrderItem item(maSP, tenSP, soLuong, donGia);
+        dsChiTietTheoMa[maDH].push_back(item);
+    }
+
+    // Buoc 2: Doc danh sach don hang va ghep voi chi tiet tuong ung
+    std::vector<Order> dsDonHang;
+    std::getline(inDH, dong);
+
+    while (std::getline(inDH, dong))
+    {
+        XoaKyTuXuongDongWindows(dong);
+        if (dong.empty())
+        {
+            continue;
+        }
+
+        std::string maDH, maKH, strNgay;
+        std::stringstream ss(dong);
+        std::getline(ss, maDH, ',');
+        std::getline(ss, maKH, ',');
+        std::getline(ss, strNgay);
+
+        if (dsChiTietTheoMa.find(maDH) == dsChiTietTheoMa.end())
+        {
+            throw LoiDuLieu("Don hang khong co chi tiet: " + maDH);
+        }
+
+        Date ngayDat(strNgay);
+        Order dh(maDH, maKH, dsChiTietTheoMa[maDH], ngayDat);
+        dsDonHang.push_back(dh);
+    }
+
+    return dsDonHang;
 }
