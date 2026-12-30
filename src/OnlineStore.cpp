@@ -301,7 +301,7 @@ bool OnlineStore::XoaSanPham()
     {
         if (dssanpham[i]->GetMaSP() == ma)
         {
-            dssanpham.erase(dssanpham.begin() + static_cast<std::ptrdiff_t>(i));
+            dssanpham.erase(dssanpham.begin() + i);
             std::cout << "Xoa san pham thanh cong!\n";
             return true;
         }
@@ -469,6 +469,7 @@ std::vector<Product*> OnlineStore::SanPhamHetHang() const
     }
     return ketQua;
 }
+
 
 void OnlineStore::SapXepTheoGia(bool tangdan)
 {

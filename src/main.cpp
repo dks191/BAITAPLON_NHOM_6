@@ -1,8 +1,4 @@
-// ============================================================
-//  CHUONG TRINH QUAN LY CUA HANG THOI TRANG ONLINE - NHOM 6
-//  Bien dich: g++ -std=c++17 -Wall -Wextra src/*.cpp -o bin/main.exe
-//  Chay     : bin\main.exe  (du lieu trong thu muc data/)
-// ============================================================
+
 
 #include <iomanip>
 #include <iostream>
@@ -15,7 +11,7 @@
 #include "OnlineStore.h"
 #include "User.h"
 
-// Sinh ma khach hang moi chua ton tai: KH01, KH02, ...
+// Sinh ma khach hang moi chua ton tai
 std::string SinhMaKhachHang(OnlineStore& store)
 {
     int i = 1;
@@ -139,7 +135,7 @@ void LuuAnToan(const OnlineStore& store)
 
 int main()
 {
-    // Hien thi gia tien dang so nguyen (vd 250000 thay vi 2.5e+05)
+    // Hien thi gia tien
     std::cout << std::fixed << std::setprecision(0);
 
     std::cout << "=========================================\n";

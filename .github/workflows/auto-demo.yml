@@ -1,0 +1,49 @@
+name: Auto Demo (Ubuntu VM)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - 'src/**'
+      - 'data/**'
+      - 'demo/**'
+      - '.github/workflows/auto-demo.yml'
+
+jobs:
+  record-demo:
+    name: Build & Record Auto Demo on Ubuntu
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Lay ma nguon tu GitHub
+        uses: actions/checkout@v4
+
+      - name: Bien dich chuong trinh C++ tren Ubuntu
+        run: |
+          mkdir -p bin
+          g++ -std=c++17 -Wall -Wextra src/*.cpp -o bin/main
+
+      - name: Sao luu du lieu goc truoc khi quay demo
+        run: cp -r data data_backup
+
+      - name: Chay kich ban & quay video/GIF tu dong bang VHS
+        uses: charmbracelet/vhs-action@v3
+        with:
+          path: 'demo/demo.tape'
+
+      - name: Khoi phuc du lieu goc & chay kiem tra log
+        run: |
+          rm -rf data
+          mv data_backup data
+          python3 demo/run_demo.py --no-build --fast --save-log demo/demo_output.txt
+
+      - name: Dang tai video/GIF va log demo len Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-demo-nhom-6
+          path: |
+            demo/demo.gif
+            demo/demo.mp4
+            demo/demo_output.txt
+          retention-days: 30
